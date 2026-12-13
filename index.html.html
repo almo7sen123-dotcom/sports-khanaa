@@ -1,0 +1,3266 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#364f47">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>SPORTS KHANA — نظام إدارة المخزون</title>
+<link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;SPORTS KHANA — إدارة الملابس الرياضية&quot;,&quot;short_name&quot;:&quot;SPORTS KHANA&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;%23f6f5f0&quot;,&quot;theme_color&quot;:&quot;%23364f47&quot;,&quot;dir&quot;:&quot;rtl&quot;,&quot;lang&quot;:&quot;ar&quot;}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sage-dark: #2c423b;
+  --sage: #3d5a50;
+  --sage-mid: #5b7f73;
+  --sage-soft: #e6eee9;
+  --sage-tint: #f0f5f2;
+  --sand: #d4a373;
+  --sand-soft: #fbf4ec;
+  --bg: #f6f5f0;
+  --card: #ffffff;
+  --line: #e4e2d8;
+  --txt: #232b28;
+  --mut: #6d7873;
+  --ok: #2e7d5b;
+  --warn: #c88416;
+  --bad: #c0483c;
+  --dmg: #8b3a62;
+  --dmg-soft: #f9eaf2;
+  --shadow-sm: 0 2px 8px rgba(44, 66, 59, 0.04);
+  --shadow-md: 0 8px 24px rgba(44, 66, 59, 0.07);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: 'Cairo', "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 14.5px;
+  color: var(--txt);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(91, 127, 115, 0.07) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(212, 163, 115, 0.08) 0%, transparent 45%),
+    radial-gradient(rgba(61, 90, 80, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  display: flex;
+}
+
+/* القائمة الجانبية */
+#side {
+  width: 256px;
+  background: linear-gradient(175deg, var(--sage-dark) 0%, #22352f 100%);
+  color: #f4f7f5;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-shadow: 4px 0 20px rgba(34, 53, 47, 0.08);
+  z-index: 10;
+}
+.logo {
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.logo-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--sand) 0%, #b88352 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(212, 163, 115, 0.3);
+  flex-shrink: 0;
+}
+.logo-txt {
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.4px;
+}
+.logo small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #b7c9c2;
+  margin-top: 2px;
+}
+#nav {
+  flex: 1;
+  padding: 12px 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  color: #cfe0d9;
+  cursor: pointer;
+  border-radius: 11px;
+  user-select: none;
+  transition: all 0.18s ease;
+  font-weight: 600;
+  font-size: 13.8px;
+}
+#nav a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+#nav a.on {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  box-shadow: inset -3px 0 0 var(--sand);
+}
+.nav-badge {
+  background: var(--bad);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 12px;
+  min-width: 20px;
+  text-align: center;
+}
+.role-box {
+  padding: 12px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(0, 0, 0, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.role-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 2px;
+  color: #e9c496;
+  font-weight: 600;
+}
+.role-btn {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.18s;
+}
+.role-btn:hover { background: rgba(255, 255, 255, 0.18); }
+.role-btn.pwd-btn {
+  background: rgba(212, 163, 115, 0.16);
+  border-color: rgba(212, 163, 115, 0.4);
+  color: #f7dec0;
+}
+.role-btn.pwd-btn:hover { background: rgba(212, 163, 115, 0.28); }
+.side-foot {
+  padding: 10px 14px;
+  font-size: 11.5px;
+  color: #b7c9c2;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #95a5a6; flex-shrink: 0; }
+.dot.live { background: #4ade80; box-shadow: 0 0 8px rgba(74, 222, 128, 0.65); }
+.dot.err { background: #f87171; }
+
+/* المحتوى الرئيسي */
+#main {
+  flex: 1;
+  overflow: auto;
+  padding: 26px 32px;
+  height: 100vh;
+}
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+h1 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--sage-dark);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+h2 {
+  margin: 24px 0 12px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--sage-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+h2::before {
+  content: "";
+  width: 4px;
+  height: 17px;
+  border-radius: 4px;
+  background: var(--sand);
+  display: inline-block;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* بطاقات الإحصائيات */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 13px;
+  margin-bottom: 8px;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.kpi::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; left: 0;
+  height: 3px;
+  background: var(--sage-mid);
+  opacity: 0.45;
+}
+.kpi.accent::after { background: var(--sand); opacity: 0.9; }
+.kpi.ok::after { background: var(--ok); opacity: 0.9; }
+.kpi.bad::after { background: var(--bad); opacity: 0.85; }
+.kpi.warn::after { background: var(--warn); opacity: 0.85; }
+.kpi.dmg::after { background: var(--dmg); opacity: 0.85; }
+.kpi b {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--sage-dark);
+  margin-top: 4px;
+  line-height: 1.2;
+}
+.kpi span {
+  font-size: 12.5px;
+  color: var(--mut);
+  font-weight: 600;
+}
+.kpi.ok b { color: var(--ok); }
+.kpi.bad b { color: var(--bad); }
+.kpi.warn b { color: var(--warn); }
+.kpi.dmg b { color: var(--dmg); }
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+@media(max-width: 1100px) { .grid2 { grid-template-columns: 1fr; } }
+@media(max-width: 760px) {
+  body { flex-direction: column; }
+  #side { width: 100%; height: auto; }
+  .logo { padding: 14px 16px; }
+  #nav { flex-direction: row; overflow-x: auto; padding: 6px 10px; }
+  #nav a { padding: 8px 12px; white-space: nowrap; font-size: 13.5px; }
+  #nav a.on { box-shadow: inset 0 -3px 0 var(--sand); }
+  .role-box { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; }
+  .role-badge { margin: 0; }
+  .role-btn { width: auto; padding: 5px 10px; }
+  #main { height: auto; padding: 16px; }
+}
+
+/* الجداول */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  font-size: 13.8px;
+}
+th {
+  background: var(--sage-tint);
+  color: var(--sage-dark);
+  font-weight: 700;
+  padding: 11px 10px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  white-space: nowrap;
+  z-index: 2;
+  border-bottom: 2px solid #d5e0da;
+}
+td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #efede6;
+  text-align: center;
+}
+td.l { text-align: right; }
+tr:hover td { background: #f9fbf9; }
+.tw {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: auto;
+  max-height: calc(100vh - 220px);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+.tw.short { max-height: 360px; }
+
+/* عناصر الإدخال والأزرار */
+input, select, textarea, button { font-family: inherit; font-size: 14px; }
+input, select, textarea {
+  border: 1px solid #d2d0c5;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #fdfdfb;
+  color: var(--txt);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--sage-mid);
+  box-shadow: 0 0 0 3px rgba(91, 127, 115, 0.16);
+  background: #fff;
+}
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+  margin-bottom: 4px;
+}
+.f { display: flex; flex-direction: column; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 14px; }
+.btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 18px;
+  cursor: pointer;
+  background: var(--sage);
+  color: #fff;
+  font-weight: 700;
+  transition: all 0.16s ease;
+}
+.btn:hover { background: var(--sage-dark); transform: translateY(-1px); }
+.btn.sec {
+  background: var(--sage-soft);
+  color: var(--sage-dark);
+  border: 1px solid #d5e2db;
+}
+.btn.sec:hover { background: #d9e7df; }
+.btn.wa {
+  background: #25d366;
+  color: #fff;
+}
+.btn.wa:hover { background: #1ebe5d; }
+.btn.bad { background: #fbeae8; color: var(--bad); border: 1px solid #f2ccc8; }
+.btn.bad:hover { background: var(--bad); color: #fff; }
+.btn.dmg { background: var(--dmg-soft); color: var(--dmg); border: 1px solid #e7bfd4; }
+.btn.dmg:hover { background: var(--dmg); color: #fff; }
+.btn.sm { padding: 4px 10px; font-size: 12.5px; border-radius: 8px; }
+.btn.big { padding: 11px 32px; font-size: 16px; border-radius: 12px; }
+
+.seg {
+  display: flex;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1px solid #d2d0c5;
+  background: #fdfdfb;
+  flex-wrap: wrap;
+}
+.seg button {
+  border: 0;
+  padding: 10px 18px;
+  cursor: pointer;
+  background: transparent;
+  font-weight: 700;
+  color: var(--mut);
+  transition: 0.16s;
+}
+.seg button.on.in { background: var(--ok); color: #fff; }
+.seg button.on.out { background: var(--bad); color: #fff; }
+.seg button.on.ret { background: var(--warn); color: #fff; }
+.seg button.on.dmg { background: var(--dmg); color: #fff; }
+
+.chips { display: flex; gap: 7px; flex-wrap: wrap; margin: 8px 0 4px; }
+.chip {
+  background: var(--sage-tint);
+  border: 1px solid #d5e2db;
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sage-dark);
+}
+.chip.z { opacity: 0.48; }
+.chip.neg { background: #fde8e6; border-color: #f5c6c2; color: var(--bad); }
+.chip.dmg { background: var(--dmg-soft); border-color: #e7bfd4; color: var(--dmg); }
+
+.tag {
+  border-radius: 20px;
+  padding: 3px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  display: inline-block;
+}
+.t-متوفر { background: #e1f3ea; color: #1e6646; }
+.t-منخفض { background: #fef3d6; color: #94620a; }
+.t-نافد { background: #fde6e3; color: #a33327; }
+.t-سالب { background: var(--bad); color: #fff; }
+.t-بدون { background: #eeede8; color: #6d7873; }
+.t-تالف { background: var(--dmg-soft); color: var(--dmg); border: 1px solid #e7bfd4; }
+
+.ty-وارد { color: var(--ok); font-weight: 700; }
+.ty-منصرف { color: var(--bad); font-weight: 700; }
+.ty-مرتجع { color: var(--warn); font-weight: 700; }
+.ty-تالف { color: var(--dmg); font-weight: 700; }
+.neg { color: var(--bad); font-weight: 700; }
+.zero { color: #bcc4c0; }
+
+.price-pill {
+  display: inline-block;
+  background: var(--sand-soft);
+  border: 1px solid #ebd7be;
+  color: #7c5326;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.price-pill.amz {
+  background: var(--sage-tint);
+  border-color: #d3e2da;
+  color: var(--sage-dark);
+}
+
+.bar { display: flex; align-items: center; gap: 10px; margin: 7px 0; }
+.bar i {
+  flex: none;
+  display: block;
+  height: 13px;
+  background: linear-gradient(90deg, var(--sage-mid), var(--sage));
+  border-radius: 7px;
+  min-width: 4px;
+}
+.bar span { width: 48px; font-size: 13px; font-weight: 700; color: var(--sage-dark); }
+
+/* مخطط الدائرة التفاعلي للمبيعات */
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 10px 4px;
+}
+.donut-box {
+  position: relative;
+  width: 215px;
+  height: 215px;
+  flex-shrink: 0;
+}
+.donut-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transition: background 0.35s ease;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05), 0 8px 20px rgba(44, 66, 59, 0.08);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.donut-hole {
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+}
+.donut-hole b {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--sage-dark);
+  line-height: 1.1;
+}
+.donut-hole span {
+  font-size: 11.5px;
+  color: var(--mut);
+  font-weight: 600;
+  margin-top: 2px;
+}
+.donut-legend {
+  flex: 1;
+  min-width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.leg-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  background: #fafaf7;
+  border: 1px solid #eceae0;
+}
+.leg-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.leg-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.leg-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.leg-pct {
+  background: var(--sage-soft);
+  color: var(--sage-dark);
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 8px;
+  min-width: 52px;
+  text-align: center;
+}
+
+/* شبكة تعديل الكميات في نافذة الصنف */
+.qty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+  gap: 10px;
+  background: var(--sage-tint);
+  border: 1px solid #d5e2db;
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 6px;
+}
+.qty-cell {
+  background: #fff;
+  border: 1px solid #dce5e0;
+  border-radius: 10px;
+  padding: 8px 10px;
+  text-align: center;
+}
+.qty-cell .sz-lbl {
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--sage-dark);
+  margin-bottom: 4px;
+}
+.qty-cell input {
+  width: 100%;
+  text-align: center;
+  font-weight: 700;
+  padding: 6px 8px;
+}
+
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--sage-dark);
+  color: #fff;
+  padding: 11px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(34, 53, 47, 0.25);
+  opacity: 0;
+  transition: 0.25s;
+  pointer-events: none;
+  z-index: 999;
+}
+#toast.show { opacity: 0.97; }
+#toast.err { background: var(--bad); }
+
+#modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 44, 39, 0.45);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+#modal.hidden { display: none; }
+.mbox {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  width: min(620px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 20px 50px rgba(30, 44, 39, 0.2);
+}
+.hint { font-size: 12.5px; color: var(--mut); }
+.warnbox { background: #fef7e0; border: 1px solid #f0dc99; border-radius: 10px; padding: 9px 13px; margin: 8px 0; color: #7c5c0b; }
+.pinfo { min-height: 36px; }
+.checks label { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px 16px; font-size: 14px; color: var(--txt); cursor: pointer; }
+
+/* شاشة تسجيل الدخول */
+#login-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(91, 127, 115, 0.14) 0%, transparent 48%),
+    radial-gradient(circle at 82% 78%, rgba(212, 163, 115, 0.16) 0%, transparent 50%),
+    radial-gradient(rgba(61, 90, 80, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+#login-screen.hidden { display: none; }
+.login-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 30px 26px 24px;
+  width: min(430px, 95vw);
+  box-shadow: 0 20px 50px rgba(34, 53, 47, 0.12);
+  text-align: center;
+}
+.login-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--sand) 0%, #b88352 100%);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 24px;
+  margin-bottom: 10px;
+  box-shadow: 0 6px 18px rgba(212, 163, 115, 0.35);
+}
+.login-card h1 {
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+.login-card .sub {
+  color: var(--mut);
+  font-size: 13.5px;
+  margin-bottom: 18px;
+}
+.login-card .f {
+  text-align: right;
+  margin-bottom: 13px;
+}
+.login-card input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+.pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.pass-wrap input {
+  padding-left: 42px;
+}
+.pass-eye {
+  position: absolute;
+  left: 10px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--mut);
+  padding: 4px;
+}
+.company-contact-box {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, var(--sage-tint) 0%, var(--sand-soft) 100%);
+  border: 1px solid #d5e2db;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.company-contact-box .cc-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--mut);
+}
+.company-contact-box .cc-phone {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--sage-dark);
+  letter-spacing: 1px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.company-contact-box .cc-phone:hover {
+  color: var(--ok);
+}
+.company-contact-box .cc-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.user-pill {
+  font-size: 12px;
+  background: var(--sage-soft);
+  color: var(--sage-dark);
+  border: 1px solid #cfe0d7;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.perm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px 14px;
+  background: var(--sage-tint);
+  border: 1px solid #d5e2db;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 6px;
+}
+.perm-grid label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--txt);
+  cursor: pointer;
+}
+.perm-sec-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sage-dark);
+  margin: 12px 0 4px;
+}
+.perm-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+}
+.pbadge {
+  background: var(--sage-soft);
+  color: var(--sage-dark);
+  border: 1px solid #cfe0d7;
+  border-radius: 10px;
+  padding: 1px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pbadge.warn {
+  background: var(--sand-soft);
+  border-color: #ebd7be;
+  color: #7c5326;
+}
+.login-time-pill {
+  display: inline-block;
+  background: #eef4f1;
+  border: 1px solid #d3e2da;
+  color: var(--sage-dark);
+  padding: 2px 9px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+@media print {
+  #side, #toast, #modal, .no-print { display: none !important; }
+  #main { padding: 0; height: auto; overflow: visible; }
+  .tw { max-height: none; overflow: visible; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">SK</div>
+    <h1 dir="ltr">SPORTS KHANA</h1>
+    <div class="sub" id="lg-status">أدخل بيانات حسابك للمتابعة</div>
+    <div class="f">
+      <label>اسم المستخدم (Username)</label>
+      <input id="lg-user" dir="ltr" autocomplete="username" placeholder="اكتب اسم المستخدم">
+    </div>
+    <div class="f">
+      <label>كلمة المرور (Password)</label>
+      <div class="pass-wrap">
+        <input id="lg-pass" type="password" dir="ltr" autocomplete="current-password" placeholder="اكتب كلمة المرور">
+        <button type="button" class="pass-eye" id="lg-eye" title="إظهار / إخفاء كلمة المرور">👁️</button>
+      </div>
+    </div>
+    <div id="lg-err" style="color:var(--bad);font-size:13px;min-height:20px;margin-bottom:8px;font-weight:700"></div>
+    <button class="btn big" id="lg-submit" style="width:100%;justify-content:center">تسجيل الدخول</button>
+
+    <div class="company-contact-box">
+      <span class="cc-title">📞 رقم تواصل الشركة والدعم الفني</span>
+      <a class="cc-phone" href="tel:01042920769" dir="ltr">01042920769</a>
+      <div class="cc-actions">
+        <button type="button" class="btn sec sm" id="copy-co-num">📋 نسخ الرقم</button>
+        <a class="btn sec sm" href="tel:01042920769" style="text-decoration:none">📞 اتصال مباشر</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<aside id="side">
+  <div class="logo">
+    <div class="logo-mark">SK</div>
+    <div class="logo-txt" dir="ltr" style="text-align:right">SPORTS KHANA<small dir="rtl">إدارة الملابس الرياضية</small></div>
+  </div>
+  <nav id="nav"></nav>
+  <div class="role-box" id="rolebox"></div>
+  <div class="side-foot" id="sidefoot"><span class="dot" id="syncdot"></span><span id="synctxt">جاري التحميل...</span></div>
+  <div dir="ltr" style="padding: 8px 14px; font-size: 11px; color: #9fb3ac; text-align: left; border-top: 1px solid rgba(255,255,255,0.06); letter-spacing: 0.3px;">Designed by Abdelmohsen</div>
+</aside>
+<main id="main"></main>
+<div id="toast"></div>
+<div id="modal" class="hidden"></div>
+<script>
+window.__SEED__={
+ "version": 1,
+ "settings": {
+  "lowStock": 2,
+  "sizes": [
+   "M",
+   "L",
+   "XL",
+   "2XL",
+   "3XL",
+   "Free"
+  ],
+  "channels": [
+   "Amazon",
+   "Direct sale",
+   "Jumia",
+   "Facebook"
+  ],
+  "categories": [
+   "تيشرتات",
+   "شورتات",
+   "بناطيل",
+   "ليجن",
+   "هوديز",
+   "سباحة",
+   "إكسسوارات ومعدات"
+  ]
+ },
+ "products": [
+  { "id": 1, "name": "تيشترت اندر ارمور ازرق مموه كم", "category": "تيشرتات", "price": 350, "amazonPrice": 350, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 2, "name": "تيشترت اندر ارمور رمادي مموه كم", "category": "تيشرتات", "price": 350, "amazonPrice": 350, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 3, "name": "تيشترت اندر ارمور ابيض مموه كم", "category": "تيشرتات", "price": 350, "amazonPrice": 350, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 4, "name": "تيشترت ارمور فسفوري كم مفتوح", "category": "تيشرتات", "price": 380, "amazonPrice": 380, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 5, "name": "تيشترت ارمور ابيض كم مفتوح", "category": "تيشرتات", "price": 380, "amazonPrice": 380, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 6, "name": "تيشترت ارمور اسود كم مفتوح", "category": "تيشرتات", "price": 380, "amazonPrice": 380, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 7, "name": "تيشترت ارمور ازرق كم مفتوح", "category": "تيشرتات", "price": 380, "amazonPrice": 380, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 8, "name": "تيشترت ارمور اسود كم", "category": "تيشرتات", "price": 380, "amazonPrice": 380, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 9, "name": "تيشرت ارمور رمادي كم", "category": "تيشرتات", "price": 380, "amazonPrice": 380, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 10, "name": "تيشترت ارمور ازرق كم روزيتا", "category": "تيشرتات", "price": null, "amazonPrice": 380, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 11, "name": "تيشترت سبايدر اسود كم", "category": "تيشرتات", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 12, "name": "تيشرت ارمور كحلي كم دراي فيت", "category": "تيشرتات", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 13, "name": "تيشترت سبايدر احمر كم", "category": "تيشرتات", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 14, "name": "تيشترت اديداس كت فاتح", "category": "تيشرتات", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 15, "name": "تيشترت اديداس كت غامق", "category": "تيشرتات", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 16, "name": "شورت أطفال برتقالي 14", "category": "شورتات", "price": 100, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 17, "name": "شورت أطفال بينك10", "category": "شورتات", "price": 100, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 18, "name": "مايوه أطفال مطبوع", "category": "سباحة", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 19, "name": "تيشترت نايكي كت بزنط", "category": "تيشرتات", "price": 300, "amazonPrice": 300, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 20, "name": "تيشترت كت واسع ارمور اسود", "category": "تيشرتات", "price": 280, "amazonPrice": 280, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 21, "name": "تيشترت كت واسع فسفوري", "category": "تيشرتات", "price": 280, "amazonPrice": 280, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 22, "name": "تيشترت كت واسع ابيض", "category": "تيشرتات", "price": 280, "amazonPrice": 280, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 23, "name": "ليجن اسود ارمور", "category": "ليجن", "price": 430, "amazonPrice": 475, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 24, "name": "ليجن استك ازرق", "category": "ليجن", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 25, "name": "ليجن استك روسيل", "category": "ليجن", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 26, "name": "ليجن مموه زيتي", "category": "ليجن", "price": 350, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 27, "name": "شورت ليجن", "category": "شورتات", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 28, "name": "شورت اسود نايكي", "category": "شورتات", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 29, "name": "شورت ارمور ابيض", "category": "شورتات", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 30, "name": "شورت ارمور كحلي", "category": "شورتات", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 31, "name": "شورت ارمور ازرق", "category": "شورتات", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 32, "name": "شورت ارمور رمادي", "category": "شورتات", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 33, "name": "شورت بوما كحلي", "category": "شورتات", "price": 230, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 34, "name": "شنطه سوبر مان", "category": "إكسسوارات ومعدات", "price": null, "amazonPrice": null, "sizes": ["Free"] },
+  { "id": 35, "name": "استيك مقاومه", "category": "إكسسوارات ومعدات", "price": 250, "amazonPrice": 200, "sizes": ["Free"] },
+  { "id": 36, "name": "شيكر جيم", "category": "إكسسوارات ومعدات", "price": 230, "amazonPrice": null, "sizes": ["Free"] },
+  { "id": 37, "name": "جراب سباحه", "category": "سباحة", "price": null, "amazonPrice": null, "sizes": ["Free"] },
+  { "id": 38, "name": "نضاره سباحه", "category": "سباحة", "price": 200, "amazonPrice": 200, "sizes": ["Free"] },
+  { "id": 39, "name": "بونيه سباحه", "category": "سباحة", "price": null, "amazonPrice": 200, "sizes": ["Free"] },
+  { "id": 40, "name": "استك مقاومه كرتونه", "category": "إكسسوارات ومعدات", "price": 139, "amazonPrice": null, "sizes": ["Free"] },
+  { "id": 41, "name": "جلفز بوكس", "category": "إكسسوارات ومعدات", "price": 100, "amazonPrice": null, "sizes": ["Free"] },
+  { "id": 42, "name": "حبل نط", "category": "إكسسوارات ومعدات", "price": null, "amazonPrice": null, "sizes": ["Free"] },
+  { "id": 43, "name": "داعم كوع", "category": "إكسسوارات ومعدات", "price": 200, "amazonPrice": 200, "sizes": ["Free"] },
+  { "id": 44, "name": "داعم ركبه", "category": "إكسسوارات ومعدات", "price": 200, "amazonPrice": 200, "sizes": ["Free"] },
+  { "id": 45, "name": "داعم معصم", "category": "إكسسوارات ومعدات", "price": 150, "amazonPrice": 150, "sizes": ["Free"] },
+  { "id": 46, "name": "شداد", "category": "إكسسوارات ومعدات", "price": 140, "amazonPrice": 140, "sizes": ["Free"] },
+  { "id": 47, "name": "شنكار", "category": "إكسسوارات ومعدات", "price": 200, "amazonPrice": null, "sizes": ["Free"] },
+  { "id": 48, "name": "جلفز رياضي ازرق", "category": "إكسسوارات ومعدات", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 49, "name": "معصم طبي", "category": "إكسسوارات ومعدات", "price": null, "amazonPrice": null, "sizes": ["Free"] },
+  { "id": 50, "name": "عصايه تمرين باستيك", "category": "إكسسوارات ومعدات", "price": null, "amazonPrice": null, "sizes": ["Free"] },
+  { "id": 51, "name": "زعانف سباحه سبيدو", "category": "سباحة", "price": null, "amazonPrice": null, "sizes": ["Free"] },
+  { "id": 52, "name": "بنطلون وايد ليج اسود", "category": "بناطيل", "price": 440, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 53, "name": "بنطلون وايد ليج رمادي غامق", "category": "بناطيل", "price": 440, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 54, "name": "بنطلون وايد ليج كحلي", "category": "بناطيل", "price": 440, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 55, "name": "بنطلون وايد ليج رمادي فاتح", "category": "بناطيل", "price": 440, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 56, "name": "بنطلون اديداس عادي اسود", "category": "بناطيل", "price": 400, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 57, "name": "بنطلون اديداس عادي اوف وايت", "category": "بناطيل", "price": 400, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 58, "name": "بنطلون اديداس عادي كحلي", "category": "بناطيل", "price": 400, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 59, "name": "بنطلون اديداس عادي رمادي", "category": "بناطيل", "price": 400, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 60, "name": "بنطلون اديداس ذهبي اسود", "category": "بناطيل", "price": 400, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 61, "name": "بنطلون اديداس ذهبي كحلي", "category": "بناطيل", "price": 400, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 62, "name": "بنطلون اديداس ذهبي رمادي غامق", "category": "بناطيل", "price": 400, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 63, "name": "تيشرت اديداس بولو ازرق", "category": "تيشرتات", "price": 390, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 64, "name": "تيشرت اديداس بولو اسود", "category": "تيشرتات", "price": 390, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 65, "name": "تيشرت اديداس بولو ابيض", "category": "تيشرتات", "price": 390, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 66, "name": "تيشرت اديداس بولو رمادي فاتح", "category": "تيشرتات", "price": 390, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 67, "name": "تيشرت اديداس بولو زيتي فاتح", "category": "تيشرتات", "price": 390, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 68, "name": "تيشرت اديداس راونداسود", "category": "تيشرتات", "price": 350, "amazonPrice": 350, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 69, "name": "تيشرت اديداس راوند ابيض", "category": "تيشرتات", "price": 350, "amazonPrice": 350, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 70, "name": "تيشرت اديداس راوند رمادي", "category": "تيشرتات", "price": 350, "amazonPrice": 350, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 71, "name": "تيشرت اديداس راوند زيتي", "category": "تيشرتات", "price": 350, "amazonPrice": 350, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 72, "name": "تيشرت اديداس راوند برتقالي", "category": "تيشرتات", "price": 350, "amazonPrice": 350, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 73, "name": "شنط كيب فت", "category": "إكسسوارات ومعدات", "price": 400, "amazonPrice": null, "sizes": ["Free"] },
+  { "id": 74, "name": "مضرب بادل", "category": "إكسسوارات ومعدات", "price": 3400, "amazonPrice": null, "sizes": ["Free"] },
+  { "id": 75, "name": "شورت دراي فيت نايكي", "category": "شورتات", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 76, "name": "شورت ليجن جديد", "category": "شورتات", "price": 380, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 77, "name": "هودي نايكي كت واسع", "category": "هوديز", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] },
+  { "id": 78, "name": "شورت ليجن روسيل", "category": "شورتات", "price": null, "amazonPrice": null, "sizes": ["M", "L", "XL", "2XL", "3XL"] }
+ ],
+ "movements": []
+};
+</script>
+<script>
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Core = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  const LEGACY_SIZES = ['M', 'L', 'XL', '2XL', '3XL'];
+  const TYPES = ['وارد', 'منصرف', 'مرتجع', 'تالف'];
+  const DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+  const live = (d) => d.movements.filter((m) => !m.deleted);
+  const sku = (pid, size) => (size === 'Free' || !size ? String(pid) : pid + '-' + size);
+  const today = () => {
+    const t = new Date();
+    return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+  };
+  const dayName = (iso) => {
+    if (!iso) return '';
+    const [y, m, d] = iso.split('-').map(Number);
+    return DAYS[new Date(y, m - 1, d).getDay()];
+  };
+  const uid = () => 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+  function stockMap(d) {
+    const map = {};
+    for (const m of live(d)) {
+      const k = m.productId + '|' + m.size;
+      const r = (map[k] = map[k] || { in: 0, out: 0, ret: 0, dmg: 0 });
+      if (m.type === 'وارد') r.in += m.qty;
+      else if (m.type === 'منصرف') r.out += m.qty;
+      else if (m.type === 'مرتجع') r.ret += m.qty;
+      else if (m.type === 'تالف') r.dmg += m.qty;
+    }
+    return map;
+  }
+  const balOf = (map, pid, size) => {
+    const r = map[pid + '|' + size];
+    return r ? r.in - r.out + r.ret - (r.dmg || 0) : 0;
+  };
+  const dmgOf = (map, pid, size) => {
+    const r = map[pid + '|' + size];
+    return r ? (r.dmg || 0) : 0;
+  };
+
+  function stockRows(d) {
+    const map = stockMap(d);
+    const thr = d.settings.lowStock;
+    return d.products.map((p) => {
+      const bySize = {};
+      const dmgBySize = {};
+      let tin = 0, tout = 0, tret = 0, tdmg = 0, bal = 0, neg = false;
+      for (const s of p.sizes) {
+        const r = map[p.id + '|' + s] || { in: 0, out: 0, ret: 0, dmg: 0 };
+        const dmg = r.dmg || 0;
+        const b = r.in - r.out + r.ret - dmg;
+        bySize[s] = b;
+        dmgBySize[s] = dmg;
+        bal += b; tin += r.in; tout += r.out; tret += r.ret; tdmg += dmg;
+        if (b < 0) neg = true;
+      }
+      for (const k in map) {
+        const [pid, s] = k.split('|');
+        if (+pid === p.id && !p.sizes.includes(s)) {
+          const r = map[k];
+          const dmg = r.dmg || 0;
+          const b = r.in - r.out + r.ret - dmg;
+          bySize[s] = b;
+          dmgBySize[s] = dmg;
+          bal += b; tin += r.in; tout += r.out; tret += r.ret; tdmg += dmg;
+          if (b < 0) neg = true;
+        }
+      }
+      let status = 'متوفر';
+      if (neg) status = 'سالب';
+      else if (tin === 0 && tdmg === 0) status = 'بدون حركة';
+      else if (bal === 0) status = 'نافد';
+      else if (bal <= thr) status = 'منخفض';
+      return { product: p, bySize, dmgBySize, in: tin, out: tout, ret: tret, dmg: tdmg, bal, status };
+    });
+  }
+
+  function salesReport(d, from, to, productIdFilter) {
+    const ch = d.settings.channels;
+    const rows = {};
+    const totals = { out: {}, ret: {} };
+    const values = { out: {}, ret: {}, netTotal: 0, outTotal: 0, retTotal: 0 };
+    for (const c of ch) { totals.out[c] = 0; totals.ret[c] = 0; values.out[c] = 0; values.ret[c] = 0; }
+    const prodMap = new Map(d.products.map((p) => [p.id, p]));
+
+    for (const m of live(d)) {
+      if (m.type === 'وارد' || m.type === 'تالف') continue;
+      if (from && m.date < from) continue;
+      if (to && m.date > to) continue;
+      if (productIdFilter && m.productId !== productIdFilter) continue;
+
+      const pObj = prodMap.get(m.productId);
+      const c = m.channel || 'غير محدد';
+      const unitPrice = pObj
+        ? (c === 'Amazon' ? (pObj.amazonPrice ?? pObj.price ?? 0) : (pObj.price ?? pObj.amazonPrice ?? 0))
+        : 0;
+      const lineVal = (m.qty || 0) * unitPrice;
+
+      const r = (rows[m.productId] = rows[m.productId] || { out: {}, ret: {}, outT: 0, retT: 0, outVal: 0, retVal: 0 });
+      const key = m.type === 'منصرف' ? 'out' : 'ret';
+      r[key][c] = (r[key][c] || 0) + m.qty;
+      r[key + 'T'] += m.qty;
+      r[key + 'Val'] += lineVal;
+      totals[key][c] = (totals[key][c] || 0) + m.qty;
+      values[key][c] = (values[key][c] || 0) + lineVal;
+      if (key === 'out') values.outTotal += lineVal;
+      else values.retTotal += lineVal;
+    }
+    values.netTotal = values.outTotal - values.retTotal;
+
+    const list = d.products
+      .filter((p) => rows[p.id])
+      .map((p) => {
+        const r = rows[p.id];
+        return {
+          product: p,
+          out: r.out,
+          ret: r.ret,
+          outT: r.outT,
+          retT: r.retT,
+          net: r.outT - r.retT,
+          outVal: r.outVal,
+          retVal: r.retVal,
+          netVal: r.outVal - r.retVal
+        };
+      });
+    return { rows: list, totals, values };
+  }
+
+  function parseProduct(d, text) {
+    const t = (text || '').trim();
+    if (!t) return null;
+    const byId = (id) => d.products.find((p) => p.id === id);
+    let m = t.match(/^(\d+)\s*-\s*([A-Za-z0-9]+)\s*$/);
+    if (m && byId(+m[1])) {
+      const p = byId(+m[1]);
+      const s = p.sizes.find((x) => x.toLowerCase() === m[2].toLowerCase());
+      return { product: p, size: s || null };
+    }
+    m = t.match(/^(\d+)\s*(?:[—–-].*)?$/);
+    if (m) {
+      const n = +m[1];
+      if (byId(n)) return { product: byId(n), size: null };
+      if (n >= 100 && n < 500) {
+        const p = byId(n % 100);
+        if (p) {
+          const s = p.sizes.length === 1 && p.sizes[0] === 'Free' ? (n < 100 ? 'Free' : null) : LEGACY_SIZES[Math.floor(n / 100)];
+          return { product: p, size: s && p.sizes.includes(s) ? s : null };
+        }
+      }
+      return null;
+    }
+    const exact = d.products.filter((p) => p.name === t);
+    if (exact.length === 1) return { product: exact[0], size: null };
+    const part = d.products.filter((p) => p.name.includes(t));
+    if (part.length === 1) return { product: part[0], size: null };
+    return null;
+  }
+
+  function validateMovement(d, m, editingId) {
+    const errors = [], warnings = [];
+    const p = d.products.find((x) => x.id === m.productId);
+    if (!m.date) errors.push('اكتب التاريخ');
+    if (!TYPES.includes(m.type)) errors.push('اختار نوع العملية');
+    if (!p) errors.push('اختار الصنف');
+    if (p && !m.size) errors.push('اختار المقاس');
+    if (p && m.size && !p.sizes.includes(m.size)) errors.push('المقاس ده مش موجود للصنف');
+    if (!Number.isInteger(m.qty) || m.qty <= 0) errors.push('الكمية لازم تكون رقم صحيح أكبر من صفر');
+    if (m.type === 'منصرف' && !m.channel) errors.push('اختار جهة البيع');
+    if (m.type === 'مرتجع' && !m.channel) errors.push('اختار جهة البيع');
+    if (p && m.size && (m.type === 'منصرف' || m.type === 'تالف') && Number.isInteger(m.qty)) {
+      const probe = { ...d, movements: d.movements.filter((x) => x.id !== editingId) };
+      const bal = balOf(stockMap(probe), p.id, m.size);
+      if (m.qty > bal) warnings.push('الرصيد السليم الحالي ' + bal + ' بس، والكمية المسجلة ' + m.qty + '. الرصيد هيبقى سالب.');
+    }
+    return { errors, warnings };
+  }
+
+  function csv(rows) {
+    const q = (v) => {
+      v = v === null || v === undefined ? '' : String(v);
+      return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+    };
+    return '\uFEFF' + rows.map((r) => r.map(q).join(',')).join('\n');
+  }
+
+  function nextProductId(d) {
+    return d.products.reduce((a, p) => Math.max(a, p.id), 0) + 1;
+  }
+
+  return { LEGACY_SIZES, TYPES, DAYS, live, sku, today, dayName, uid, stockMap, balOf, dmgOf, stockRows, salesReport, parseProduct, validateMovement, csv, nextProductId };
+});
+</script>
+<script>
+(function () {
+  // رابط قاعدة بيانات Firebase السحابية والمسار السري المخصص لك
+  const CLOUD_DB_URL = "https://sk-warehouse-default-rtdb.firebaseio.com";
+  const DB_NODE = "sk_wh_98241_live";
+
+  const PERM_DEFS = [
+    { key: 'viewDashboard', label: '📊 مشاهدة لوحة التحكم', group: 'pages' },
+    { key: 'viewStock', label: '📦 مشاهدة المخزون', group: 'pages' },
+    { key: 'viewDamaged', label: '🛠️ مشاهدة قسم التوالف', group: 'pages' },
+    { key: 'viewMoves', label: '📋 مشاهدة سجل الحركات', group: 'pages' },
+    { key: 'viewSales', label: '📈 مشاهدة تقارير المبيعات', group: 'pages' },
+    { key: 'viewProducts', label: '👕 مشاهدة الأصناف والأسعار', group: 'pages' },
+    { key: 'viewSettings', label: '⚙️ الدخول لإعدادات المخزن', group: 'pages' },
+    { key: 'viewStockValue', label: '💰 مشاهدة قيمة المخزون التقديرية', group: 'finance' },
+    { key: 'viewSalesValue', label: '💵 مشاهدة قيمة المبيعات التقديرية', group: 'finance' },
+    { key: 'addIn', label: '⬇ تسجيل حركة وارد', group: 'actions' },
+    { key: 'addOut', label: '⬆ تسجيل عمليات بيع / منصرف', group: 'actions' },
+    { key: 'addRet', label: '↩ تسجيل حركة مرتجع', group: 'actions' },
+    { key: 'addDmg', label: '🛠️ تسجيل / معالجة توالف', group: 'actions' },
+    { key: 'editMoves', label: '✏️ تعديل الحركات المسجلة', group: 'actions' },
+    { key: 'deleteMoves', label: '🗑️ حذف الحركات المسجلة', group: 'actions' },
+    { key: 'manageProducts', label: '➕ تعديل الأصناف والأسعار والكميات', group: 'extra' },
+    { key: 'exportExcel', label: '📥 تصدير شيتات Excel', group: 'extra' }
+  ];
+
+  const FULL_PERMS = Object.fromEntries(PERM_DEFS.map((p) => [p.key, true]));
+  const DEFAULT_MEMBER_PERMS = {
+    viewDashboard: true,
+    viewStock: true,
+    viewDamaged: true,
+    viewMoves: true,
+    viewSales: false,
+    viewProducts: true,
+    viewSettings: false,
+    viewStockValue: false,
+    viewSalesValue: false,
+    addIn: false,
+    addOut: true,
+    addRet: false,
+    addDmg: false,
+    editMoves: false,
+    deleteMoves: false,
+    manageProducts: false,
+    exportExcel: false
+  };
+
+  const DEFAULT_USERS = [
+    {
+      username: "admin",
+      password: "123",
+      name: "ABDELMOHSEN",
+      perms: { ...FULL_PERMS },
+      allowedChannels: [],
+      lastLogin: null,
+      loginCount: 0
+    },
+    {
+      username: "admin2",
+      password: "123",
+      name: "Admin 2",
+      perms: { ...FULL_PERMS, viewStockValue: false, viewSalesValue: false },
+      allowedChannels: [],
+      lastLogin: null,
+      loginCount: 0
+    }
+  ];
+
+  const C = window.Core;
+  let D = null;
+  let page = 'dashboard';
+  let editingId = null;
+  let currentUser = null;
+
+  // المدير الرئيسي فقط هو صاحب الحساب admin (وهو الوحيد الذي يرى سجل المراقبة وإدارة المستخدمين وقيم المخزون/المبيعات تلقائياً)
+  const isSuperAdmin = () => !!(currentUser && currentUser.username && currentUser.username.trim().toLowerCase() === 'admin');
+
+  function getUserRecord(username) {
+    if (!D || !D.settings || !Array.isArray(D.settings.users) || !username) return null;
+    return D.settings.users.find((u) => u.username.trim().toLowerCase() === username.trim().toLowerCase()) || null;
+  }
+
+  function hasPerm(key) {
+    if (!currentUser) return false;
+    if (isSuperAdmin()) return true;
+    const rec = getUserRecord(currentUser.username);
+    if (!rec || !rec.perms) return false;
+    return !!rec.perms[key];
+  }
+
+  function allowedTypesForUser() {
+    const list = [];
+    if (hasPerm('addIn')) list.push('وارد');
+    if (hasPerm('addOut')) list.push('منصرف');
+    if (hasPerm('addRet')) list.push('مرتجع');
+    if (hasPerm('addDmg')) list.push('تالف');
+    return list;
+  }
+
+  function canAccessEntry() {
+    if (isSuperAdmin()) return true;
+    return allowedTypesForUser().length > 0 || (editingId && hasPerm('editMoves'));
+  }
+
+  function allowedChannelsForUser() {
+    const all = (D && D.settings && Array.isArray(D.settings.channels)) ? D.settings.channels : [];
+    if (isSuperAdmin() || !currentUser) return all;
+    const rec = getUserRecord(currentUser.username);
+    if (!rec || !Array.isArray(rec.allowedChannels) || rec.allowedChannels.length === 0) return all;
+    const filtered = all.filter((c) => rec.allowedChannels.includes(c));
+    return filtered.length ? filtered : all;
+  }
+
+  function ensureUsers(data) {
+    if (!data) return data;
+    if (!data.settings) data.settings = {};
+    if (!Array.isArray(data.settings.users) || data.settings.users.length === 0) {
+      data.settings.users = JSON.parse(JSON.stringify(DEFAULT_USERS));
+    }
+
+    let mainAdmin = data.settings.users.find((u) => u.username && u.username.trim().toLowerCase() === 'admin');
+    if (!mainAdmin) {
+      mainAdmin = JSON.parse(JSON.stringify(DEFAULT_USERS[0]));
+      data.settings.users.unshift(mainAdmin);
+    } else if (!mainAdmin.name || mainAdmin.name.trim() === 'المدير العام') {
+      mainAdmin.name = 'ABDELMOHSEN';
+    }
+
+    let secondAdmin = data.settings.users.find((u) => u.username && u.username.trim().toLowerCase() === 'admin2');
+    if (!secondAdmin) {
+      data.settings.users.push(JSON.parse(JSON.stringify(DEFAULT_USERS[1])));
+    }
+
+    for (const u of data.settings.users) {
+      const uname = (u.username || '').trim().toLowerCase();
+      if (uname === 'admin') {
+        u.perms = { ...FULL_PERMS };
+        u.allowedChannels = [];
+      } else {
+        if (!u.perms || typeof u.perms !== 'object') {
+          u.perms = uname === 'admin2'
+            ? { ...FULL_PERMS, viewStockValue: false, viewSalesValue: false }
+            : { ...DEFAULT_MEMBER_PERMS };
+        } else {
+          for (const def of PERM_DEFS) {
+            if (typeof u.perms[def.key] !== 'boolean') {
+              if (def.key === 'viewStockValue' || def.key === 'viewSalesValue') {
+                u.perms[def.key] = false;
+              } else {
+                u.perms[def.key] = uname === 'admin2' ? true : !!DEFAULT_MEMBER_PERMS[def.key];
+              }
+            }
+          }
+        }
+        if (!Array.isArray(u.allowedChannels)) u.allowedChannels = [];
+      }
+      if (u.lastLogin === undefined) u.lastLogin = null;
+      if (typeof u.loginCount !== 'number') u.loginCount = 0;
+    }
+    if (!Array.isArray(data.auditLogs)) {
+      data.auditLogs = [];
+    }
+    return data;
+  }
+
+  function addAuditLog(action, target, details) {
+    if (!D) return;
+    if (!Array.isArray(D.auditLogs)) D.auditLogs = [];
+    if (!currentUser || isSuperAdmin()) return;
+    D.auditLogs.push({
+      id: C.uid(),
+      at: new Date().toISOString(),
+      user: currentUser.name || currentUser.username,
+      username: currentUser.username,
+      action,
+      target,
+      details
+    });
+    if (D.auditLogs.length > 2500) {
+      D.auditLogs = D.auditLogs.slice(-2500);
+    }
+  }
+
+  let lastCloudHash = '';
+  const ui = {
+    entry: { type: 'منصرف', date: C.today(), channel: '' },
+    stock: { q: '', cat: '', st: '' },
+    damaged: { q: '', cat: '' },
+    moves: { q: '', type: '', ch: '', from: '', to: '' },
+    sales: { from: '', to: '' },
+    dash: { from: '', to: '', prodId: '' },
+    prod: { q: '', cat: '' },
+    audit: { q: '', user: '', action: '' }
+  };
+
+  function setSyncState(state, text) {
+    const dot = document.getElementById('syncdot');
+    const txt = document.getElementById('synctxt');
+    if (!dot || !txt) return;
+    dot.className = 'dot' + (state === 'live' ? ' live' : state === 'err' ? ' err' : '');
+    txt.textContent = text;
+  }
+
+  const dbEndpoint = () => CLOUD_DB_URL.replace(/\/+$/, '') + '/' + DB_NODE + '.json';
+
+  function mergeSeedPrices(data) {
+    if (!data || !Array.isArray(data.products) || !window.__SEED__) return data;
+    const seedMap = new Map(window.__SEED__.products.map((p) => [p.id, p]));
+    for (const p of data.products) {
+      const sp = seedMap.get(p.id);
+      if (sp) {
+        if (p.price === undefined && sp.price !== undefined) p.price = sp.price;
+        if (p.amazonPrice === undefined && sp.amazonPrice !== undefined) p.amazonPrice = sp.amazonPrice;
+      }
+    }
+    return ensureUsers(data);
+  }
+
+  const api = window.api || {
+    async syncFromCloud() {
+      if (!CLOUD_DB_URL) return null;
+      try {
+        setSyncState('wait', 'جاري الاتصال بالسحابة...');
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 4500);
+        const res = await fetch(dbEndpoint(), { cache: 'no-store', signal: ctrl.signal });
+        clearTimeout(tid);
+        if (res.ok) {
+          const remote = await res.json();
+          if (remote && remote.products && remote.movements) {
+            mergeSeedPrices(remote);
+            const raw = JSON.stringify(remote);
+            localStorage.setItem(DB_NODE, raw);
+            lastCloudHash = raw;
+            setSyncState('live', 'متصل أونلاين (تحديث لحظي)');
+            return remote;
+          } else if (D) {
+            await this.save(D);
+          }
+        }
+      } catch (e) {
+        setSyncState('err', 'غير متصل (وضع محلي)');
+      }
+      return null;
+    },
+    async load() {
+      const s = localStorage.getItem(DB_NODE);
+      const initial = s
+        ? mergeSeedPrices(JSON.parse(s))
+        : ensureUsers(JSON.parse(JSON.stringify(window.__SEED__)));
+      if (!s) {
+        localStorage.setItem(DB_NODE, JSON.stringify(initial));
+      }
+      setSyncState(CLOUD_DB_URL ? 'wait' : 'local', CLOUD_DB_URL ? 'جاهز (مزامنة في الخلفية)' : 'تخزين محلي');
+      return initial;
+    },
+    async save(d) {
+      d._updatedAt = Date.now();
+      const raw = JSON.stringify(d);
+      localStorage.setItem(DB_NODE, raw);
+      if (CLOUD_DB_URL) {
+        try {
+          setSyncState('wait', 'جاري المزامنة...');
+          const res = await fetch(dbEndpoint(), {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: raw
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          lastCloudHash = raw;
+          setSyncState('live', 'متصل أونلاين (تحديث لحظي)');
+        } catch (e) {
+          setSyncState('err', 'تعذرت المزامنة السحابية');
+          throw e;
+        }
+      }
+      return true;
+    },
+    async exportFile({ name, text, blob }) {
+      const a = document.createElement('a');
+      const outBlob = blob || new Blob([text], { type: 'text/plain;charset=utf-8' });
+      a.href = URL.createObjectURL(outBlob);
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      return name;
+    },
+    async importFile() {
+      return new Promise((res) => {
+        const i = document.createElement('input'); i.type = 'file'; i.accept = '.json';
+        i.onchange = () => { const f = i.files[0]; if (!f) return res(null); const r = new FileReader(); r.onload = () => res(r.result); r.readAsText(f); };
+        i.click();
+      });
+    },
+    async info() { return { path: CLOUD_DB_URL ? 'سحابي مشترك (Firebase)' : 'متصفح محلي' }; },
+  };
+
+  if (CLOUD_DB_URL) {
+    setInterval(async () => {
+      if (document.hidden) return;
+      try {
+        const res = await fetch(dbEndpoint(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (!remote || !remote.products || !remote.movements) return;
+        mergeSeedPrices(remote);
+        const raw = JSON.stringify(remote);
+        if (raw !== lastCloudHash) {
+          lastCloudHash = raw;
+          D = remote;
+          localStorage.setItem(DB_NODE, raw);
+          setSyncState('live', 'متصل أونلاين (تم التحديث)');
+          if (currentUser) {
+            const fresh = (D.settings.users || []).find((u) => u.username.toLowerCase() === currentUser.username.toLowerCase());
+            if (!fresh) { logoutUser('تم إيقاف هذا الحساب'); return; }
+            currentUser = { username: fresh.username, name: fresh.name || fresh.username };
+            sessionStorage.setItem('sk_user_sess', JSON.stringify(currentUser));
+            renderRoleBox();
+            renderNav();
+            if (isSuperAdmin()) showAdminSilentLoginPopup();
+          }
+          if (page !== 'entry' && page !== 'settings') render();
+        }
+      } catch (e) {}
+    }, 6000);
+  }
+
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const skuH = (pid, size) => '<bdi dir="ltr">' + C.sku(pid, size) + '</bdi>';
+  const num = (n) => (n || n === 0 ? Number(n).toLocaleString('en-US') : '');
+  const fmtPrice = (v, cls = '') => (v !== null && v !== undefined && v !== '' ? `<span class="price-pill ${cls}">${num(v)} ج.م</span>` : '<span class="zero">—</span>');
+  const fmtDateTime = (iso) => {
+    if (!iso) return '—';
+    try {
+      const d = new Date(iso);
+      const dateStr = d.toLocaleDateString('en-CA');
+      const timeStr = d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      return `${dateStr} — ${timeStr}`;
+    } catch (e) { return iso; }
+  };
+  const $ = (s, r = document) => r.querySelector(s);
+  const prod = (id) => D.products.find((p) => p.id === id);
+  let toastT;
+  function toast(msg, err) {
+    const t = $('#toast'); t.textContent = msg; t.className = 'show' + (err ? ' err' : '');
+    clearTimeout(toastT); toastT = setTimeout(() => (t.className = ''), 2600);
+  }
+  async function save() {
+    if (!currentUser) { toast('يرجى تسجيل الدخول أولاً', true); return; }
+    try { await api.save(D); } catch (e) { toast('تعذر الحفظ السحابي: ' + e.message, true); }
+  }
+  const statusTag = (s) => `<span class="tag t-${s === 'بدون حركة' ? 'بدون' : s}">${s === 'سالب' ? '⚠ سالب' : s}</span>`;
+  const balCell = (v) => (v === undefined ? '<td class="zero">—</td>' : `<td class="${v < 0 ? 'neg' : v === 0 ? 'zero' : ''}">${v}</td>`);
+
+  function sendSilentAdminLoginNotification(userObj, timeIso) {
+    if (!D) return;
+    if (!Array.isArray(D.adminNotifications)) D.adminNotifications = [];
+    D.adminNotifications.push({
+      id: C.uid(),
+      type: 'login',
+      userName: userObj.name || userObj.username,
+      username: userObj.username,
+      at: timeIso,
+      read: false
+    });
+    if (D.adminNotifications.length > 200) {
+      D.adminNotifications = D.adminNotifications.slice(-200);
+    }
+  }
+
+  function showAdminSilentLoginPopup() {
+    if (!isSuperAdmin() || !D || !Array.isArray(D.adminNotifications)) return;
+    const unread = D.adminNotifications.filter((n) => !n.read);
+    if (!unread.length) return;
+    unread.forEach((n) => { n.read = true; });
+    save().catch(() => {});
+    const last = unread[unread.length - 1];
+    const msg = unread.length === 1
+      ? `🔔 إشعار دخول: قام (${last.userName}) بتسجيل الدخول في ${fmtDateTime(last.at)}`
+      : `🔔 لديك ${unread.length} إشعارات دخول جديدة (آخرها: ${last.userName} في ${fmtDateTime(last.at)})`;
+    toast(msg);
+  }
+
+  function logoutUser(reason) {
+    currentUser = null;
+    editingId = null;
+    sessionStorage.removeItem('sk_user_sess');
+    showLoginScreen(reason || '');
+  }
+
+  function showLoginScreen(errMsg = '') {
+    const scr = $('#login-screen');
+    if (!scr) return;
+    scr.classList.remove('hidden');
+    $('#lg-err').textContent = errMsg;
+    $('#lg-pass').value = '';
+    const st = $('#lg-status');
+    if (st) st.textContent = CLOUD_DB_URL ? 'متصل بالسحابة — أدخل بيانات حسابك للمتابعة' : 'جاهز للدخول';
+    setTimeout(() => { const u = $('#lg-user'); if (u) u.focus(); }, 50);
+  }
+
+  function hideLoginScreen() {
+    const scr = $('#login-screen');
+    if (scr) scr.classList.add('hidden');
+  }
+
+  function firstPermittedPage() {
+    const order = [
+      ['dashboard', () => hasPerm('viewDashboard')],
+      ['entry', () => canAccessEntry()],
+      ['stock', () => hasPerm('viewStock')],
+      ['damaged', () => hasPerm('viewDamaged')],
+      ['moves', () => hasPerm('viewMoves')],
+      ['sales', () => hasPerm('viewSales')],
+      ['products', () => hasPerm('viewProducts')],
+      ['settings', () => isSuperAdmin() || hasPerm('viewSettings')]
+    ];
+    const hit = order.find(([, ok]) => ok());
+    return hit ? hit[0] : 'noaccess';
+  }
+
+  function setupLoginHandlers() {
+    const btn = $('#lg-submit'); if (!btn) return;
+    const btnWa = $('#lg-submit-wa');
+    const uInp = $('#lg-user');
+    const pInp = $('#lg-pass');
+    const eyeBtn = $('#lg-eye');
+    const copyBtn = $('#copy-co-num');
+    const errBox = $('#lg-err');
+
+    if (eyeBtn) {
+      eyeBtn.onclick = () => {
+        pInp.type = pInp.type === 'password' ? 'text' : 'password';
+        eyeBtn.textContent = pInp.type === 'password' ? '👁️' : '🙈';
+      };
+    }
+
+    if (copyBtn) {
+      copyBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText('01042920769');
+          toast('تم نسخ رقم الشركة: 01042920769 ✔');
+        } catch (e) {
+          toast('رقم الشركة: 01042920769');
+        }
+      };
+    }
+
+    const doLogin = () => {
+      if (!D) {
+        D = ensureUsers(JSON.parse(JSON.stringify(window.__SEED__)));
+      }
+      ensureUsers(D);
+      const uVal = uInp.value.trim();
+      const pVal = pInp.value.trim();
+      if (!uVal || !pVal) {
+        errBox.textContent = 'اكتب اسم المستخدم وكلمة المرور';
+        return;
+      }
+      const found = D.settings.users.find(
+        (u) => u.username.trim().toLowerCase() === uVal.toLowerCase() && String(u.password) === pVal
+      );
+      if (!found) {
+        errBox.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+        pInp.value = '';
+        pInp.focus();
+        return;
+      }
+      const nowIso = new Date().toISOString();
+      found.lastLogin = nowIso;
+      found.loginCount = (found.loginCount || 0) + 1;
+      currentUser = { username: found.username, name: found.name || found.username };
+      sessionStorage.setItem('sk_user_sess', JSON.stringify(currentUser));
+      addAuditLog('تسجيل دخول', 'دخول إلى النظام', `تم تسجيل الدخول بنجاح في ${fmtDateTime(nowIso)}`);
+      if (!isSuperAdmin()) {
+        sendSilentAdminLoginNotification(found, nowIso);
+      }
+      errBox.textContent = '';
+
+      // الدخول الفوري بدون انتظار السيرفر
+      hideLoginScreen();
+      renderRoleBox();
+      renderNav();
+      go(firstPermittedPage());
+      toast('أهلاً بك يا ' + currentUser.name + ' 👋');
+
+      if (isSuperAdmin()) {
+        setTimeout(showAdminSilentLoginPopup, 400);
+      }
+
+      // حفظ البيانات وإرسال الإشعار الصامت للسحابة في الخلفية
+      save().catch(() => {});
+    };
+
+    btn.onclick = () => doLogin();
+    uInp.onkeydown = (e) => { if (e.key === 'Enter') pInp.focus(); };
+    pInp.onkeydown = (e) => { if (e.key === 'Enter') doLogin(); };
+  }
+
+  function changeOwnPasswordModal() {
+    if (!currentUser) return;
+    const uRec = getUserRecord(currentUser.username);
+    if (!uRec) return;
+
+    $('#modal').classList.remove('hidden');
+    $('#modal').innerHTML = `<div class="mbox" style="width:min(440px,94vw)">
+      <h2 style="margin-top:0">🔑 تغيير كلمة المرور الخاصة بك</h2>
+      <div class="hint" style="margin-bottom:12px">الحساب: <b>${esc(uRec.name || uRec.username)}</b> (<bdi dir="ltr">@${esc(uRec.username)}</bdi>)</div>
+      <div class="f" style="margin-bottom:10px">
+        <label>كلمة المرور الحالية</label>
+        <input id="cp-old" type="password" dir="ltr" placeholder="اكتب كلمة المرور الحالية">
+      </div>
+      <div class="f" style="margin-bottom:10px">
+        <label>كلمة المرور الجديدة</label>
+        <input id="cp-new" type="password" dir="ltr" placeholder="اكتب كلمة المرور الجديدة">
+      </div>
+      <div class="f" style="margin-bottom:14px">
+        <label>تأكيد كلمة المرور الجديدة</label>
+        <input id="cp-conf" type="password" dir="ltr" placeholder="أعد كتابة كلمة المرور الجديدة">
+      </div>
+      <div class="row" style="margin:0;justify-content:flex-end">
+        <button class="btn" id="cp-save">حفظ كلمة المرور الجديدة</button>
+        <button class="btn sec" data-close="1">إلغاء</button>
+      </div>
+    </div>`;
+
+    $('#cp-save').onclick = async () => {
+      const oldP = $('#cp-old').value.trim();
+      const newP = $('#cp-new').value.trim();
+      const confP = $('#cp-conf').value.trim();
+      if (!oldP || !newP || !confP) return toast('املأ جميع الخانات', true);
+      if (String(uRec.password) !== oldP) return toast('كلمة المرور الحالية غير صحيحة', true);
+      if (newP.length < 3) return toast('كلمة المرور الجديدة قصيرة جداً (3 أحرف على الأقل)', true);
+      if (newP !== confP) return toast('كلمة المرور الجديدة غير متطابقة', true);
+
+      uRec.password = newP;
+      addAuditLog('تغيير كلمة المرور', `حساب @${uRec.username}`, 'قام المستخدم بتغيير كلمة المرور الخاصة به');
+      await save();
+      closeModal();
+      toast('تم تغيير كلمة المرور بنجاح ✔');
+    };
+  }
+
+  function renderRoleBox() {
+    const box = $('#rolebox');
+    if (!currentUser) {
+      box.innerHTML = '';
+      return;
+    }
+    const roleTag = isSuperAdmin() ? 'المدير الرئيسي' : 'مستخدم';
+    box.innerHTML = `
+      <div class="role-badge">
+        <span>👤 ${esc(currentUser.name)} <small style="opacity:.8">(${roleTag})</small></span>
+        <small dir="ltr" style="color:#b7c9c2">@${esc(currentUser.username)}</small>
+      </div>
+      <button class="role-btn pwd-btn" id="role-chpass">🔑 تغيير كلمة المرور</button>
+      <button class="role-btn" id="role-logout">🚪 تسجيل خروج</button>
+    `;
+    $('#role-chpass').onclick = changeOwnPasswordModal;
+    $('#role-logout').onclick = () => {
+      logoutUser();
+      toast('تم تسجيل الخروج');
+    };
+  }
+
+  function canViewPage(p) {
+    if (isSuperAdmin()) return true;
+    switch (p) {
+      case 'dashboard': return hasPerm('viewDashboard');
+      case 'entry': return canAccessEntry();
+      case 'stock': return hasPerm('viewStock');
+      case 'damaged': return hasPerm('viewDamaged');
+      case 'moves': return hasPerm('viewMoves');
+      case 'sales': return hasPerm('viewSales');
+      case 'products': return hasPerm('viewProducts');
+      case 'audit': return false;
+      case 'settings': return hasPerm('viewSettings');
+      default: return true;
+    }
+  }
+
+  function renderNav() {
+    const items = [
+      ['dashboard', '📊 لوحة التحكم'],
+      ['entry', '➕ تسجيل حركة'],
+      ['stock', '📦 المخزون'],
+      ['damaged', '🛠️ التوالف'],
+      ['moves', '📋 سجل الحركات'],
+      ['sales', '📈 المبيعات والمرتجع'],
+      ['products', '👕 الأصناف والأسعار'],
+      ['audit', '🛡️ مراقبة المستخدمين'],
+      ['settings', '⚙️ الإعدادات والمستخدمين']
+    ];
+    let dmgTotal = 0;
+    if (D && D.movements) {
+      for (const m of C.live(D)) {
+        if (m.type === 'تالف') dmgTotal += m.qty;
+      }
+    }
+    $('#nav').innerHTML = items
+      .filter(([p]) => canViewPage(p))
+      .map(([p, label]) => {
+        const badge = p === 'damaged' && dmgTotal > 0 ? `<span class="nav-badge">${dmgTotal}</span>` : '';
+        return `<a data-p="${p}" class="${page === p ? 'on' : ''}"><span>${label}</span>${badge}</a>`;
+      })
+      .join('');
+    $('#nav').querySelectorAll('a').forEach((a) => (a.onclick = () => { editingId = null; go(a.dataset.p); }));
+  }
+
+  function go(p) {
+    if (p !== 'noaccess' && !canViewPage(p)) {
+      toast('ليس لديك صلاحية لفتح هذه الصفحة', true);
+      p = firstPermittedPage();
+    }
+    page = p;
+    renderNav();
+    render();
+  }
+
+  function downloadExcel({ filename, title, subtitle, headers, rows, totalsRow }) {
+    if (!hasPerm('exportExcel')) return toast('ليس لديك صلاحية تصدير ملفات Excel', true);
+    const thHtml = headers.map((h) => `<th style="background:#364f47;color:#ffffff;font-weight:bold;padding:10px;border:1px solid #cbd5d1">${esc(h)}</th>`).join('');
+    const bodyHtml = rows
+      .map((r, idx) => {
+        const bg = idx % 2 === 1 ? '#f8faf9' : '#ffffff';
+        return '<tr>' + r.map((v) => `<td style="background:${bg};padding:7px 10px;border:1px solid #e2e8f0;text-align:center">${esc(v)}</td>`).join('') + '</tr>';
+      })
+      .join('');
+    const footHtml = totalsRow
+      ? '<tr>' + totalsRow.map((v) => `<td style="background:#e6eee9;color:#2c423b;font-weight:bold;padding:9px 10px;border:1px solid #cbd5d1;text-align:center">${esc(v)}</td>`).join('') + '</tr>'
+      : '';
+
+    const html = `
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>SPORTS KHANA</x:Name><x:WorksheetOptions><x:DisplayRightToLeft/><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->
+<style>
+  body { font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif; direction: rtl; }
+  table { border-collapse: collapse; width: 100%; }
+  .title { font-size: 18px; font-weight: bold; color: #2c423b; background: #f0f5f2; padding: 12px; text-align: right; border: 1px solid #cbd5d1; }
+  .sub { font-size: 12px; color: #5b7f73; padding: 6px 12px; text-align: right; border: 1px solid #cbd5d1; }
+</style>
+</head>
+<body>
+  <table>
+    <tr><td colspan="${headers.length}" class="title">SPORTS KHANA — ${esc(title)}</td></tr>
+    <tr><td colspan="${headers.length}" class="sub">${esc(subtitle || 'تاريخ التصدير: ' + C.today())}</td></tr>
+    <thead><tr>${thHtml}</tr></thead>
+    <tbody>${bodyHtml}${footHtml}</tbody>
+  </table>
+</body>
+</html>`;
+    const blob = new Blob(['﻿' + html], { type: 'application/vnd.ms-excel;charset=utf-8' });
+    api.exportFile({ name: filename, blob }).then((n) => toast('تم تصدير ملف Excel: ' + n));
+  }
+
+  function renderNoAccess() {
+    $('#main').innerHTML = `
+      <div class="card" style="max-width:480px;margin:40px auto;text-align:center;padding:30px">
+        <div style="font-size:40px;margin-bottom:8px">🔒</div>
+        <h2 style="justify-content:center;margin-top:0">لا توجد صفحات مفعّلة لحسابك حالياً</h2>
+        <p class="hint">يرجى التواصل مع المدير العام لتفعيل الصلاحيات المطلوبة لحسابك.</p>
+      </div>
+    `;
+  }
+
+  function render() {
+    if (page === 'noaccess') return renderNoAccess();
+    ({
+      dashboard: renderDash,
+      entry: renderEntry,
+      stock: renderStock,
+      damaged: renderDamaged,
+      moves: renderMoves,
+      sales: renderSales,
+      products: renderProducts,
+      audit: renderAudit,
+      settings: renderSettings
+    }[page])();
+  }
+
+  function renderDash() {
+    const rows = C.stockRows(D);
+    const total = rows.reduce((a, r) => a + r.bal, 0);
+    const totalDmg = rows.reduce((a, r) => a + r.dmg, 0);
+    const stockValue = rows.reduce((a, r) => a + (r.bal > 0 && r.product.price ? r.bal * r.product.price : 0), 0);
+    const low = rows.filter((r) => r.status === 'منخفض');
+    const out = rows.filter((r) => r.status === 'نافد');
+    const neg = rows.filter((r) => r.status === 'سالب');
+    const dmgRows = rows.filter((r) => r.dmg > 0);
+
+    const salesRep = C.salesReport(D, ui.dash.from, ui.dash.to, ui.dash.prodId ? +ui.dash.prodId : null);
+    const chTotals = salesRep.totals;
+    const chValues = salesRep.values;
+    const chEntries = Object.entries(chTotals.out).filter(([, v]) => v > 0);
+    const totalSalesQty = chEntries.reduce((a, [, v]) => a + v, 0);
+    const netSalesVal = chValues.netTotal || 0;
+
+    const palette = ['#3d5a50', '#d4a373', '#2e7d5b', '#6b8e9b', '#c0483c', '#8e6c88'];
+    let accPct = 0;
+    const gradStops = [];
+    const legendHtml = chEntries.map(([chName, qty], idx) => {
+      const color = palette[idx % palette.length];
+      const pct = totalSalesQty > 0 ? (qty / totalSalesQty) * 100 : 0;
+      const start = accPct;
+      accPct += pct;
+      gradStops.push(`${color} ${start.toFixed(2)}% ${accPct.toFixed(2)}%`);
+      const chValText = hasPerm('viewSalesValue') ? ` · <b style="color:var(--ok)">${num(chValues.out[chName] || 0)} ج.م</b>` : '';
+      return `
+        <div class="leg-item">
+          <div class="leg-left">
+            <span class="leg-dot" style="background:${color}"></span>
+            <span>${esc(chName)}</span>
+          </div>
+          <div class="leg-right">
+            <span><b>${num(qty)}</b> قطعة${chValText}</span>
+            <span class="leg-pct">${pct.toFixed(1)}%</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const donutStyle = totalSalesQty > 0
+      ? `background: conic-gradient(${gradStops.join(', ')});`
+      : `background: #e6eee9;`;
+
+    const prodOptions = D.products.map((p) => `<option value="${p.id}" ${+ui.dash.prodId === p.id ? 'selected' : ''}>${p.id} — ${esc(p.name)}</option>`).join('');
+
+    const canSeeStockVal = hasPerm('viewStockValue');
+    const canSeeSalesVal = hasPerm('viewSalesValue');
+
+    const kpiStockValHtml = canSeeStockVal
+      ? `<div class="kpi accent"><span>💰 قيمة المخزون التقديرية</span><b>${num(stockValue)} <small style="font-size:13px">ج.م</small></b></div>`
+      : '';
+    const kpiSalesValHtml = canSeeSalesVal
+      ? `<div class="kpi ok"><span>💵 صافي قيمة المبيعات</span><b>${num(netSalesVal)} <small style="font-size:13px">ج.م</small></b></div>`
+      : '';
+
+    $('#main').innerHTML = `
+      <div class="page-head">
+        <h1>لوحة التحكم <span class="user-pill">👋 ${esc(currentUser.name)}</span></h1>
+        <div class="row no-print" style="margin:0">
+          ${canAccessEntry() ? `<button class="btn" id="dash-add">+ تسجيل حركة جديدة</button>` : ''}
+          ${hasPerm('viewStock') ? `<button class="btn sec" id="dash-stock">📦 جرد المخزون</button>` : ''}
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><span>إجمالي القطع السليمة</span><b>${num(total)}</b></div>
+        ${kpiStockValHtml}
+        ${kpiSalesValHtml}
+        <div class="kpi dmg"><span>🛠️ قطع تالفة بالمخزن</span><b>${num(totalDmg)}</b></div>
+        <div class="kpi ok"><span>أصناف متوفرة</span><b>${rows.filter((r) => r.status === 'متوفر').length}</b></div>
+        <div class="kpi warn"><span>أوشكت على النفاد</span><b>${low.length}</b></div>
+        <div class="kpi bad"><span>نافدة</span><b>${out.length}</b></div>
+        <div class="kpi"><span>إجمالي الحركات</span><b>${num(C.live(D).length)}</b></div>
+      </div>
+
+      ${neg.length ? `<div class="warnbox">⚠ يوجد ${neg.length} صنف برصيد سالب: ${neg.map((r) => esc(r.product.name)).join('، ')}</div>` : ''}
+
+      <div class="grid2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <h2 style="margin:0">المبيعات حسب القناة (نسبة مئوية)</h2>
+            ${(ui.dash.from || ui.dash.to || ui.dash.prodId) ? `<button class="btn sec sm" id="dash-clr">مسح الفلتر</button>` : ''}
+          </div>
+          <div class="row" style="margin-bottom:10px;background:var(--sage-tint);padding:10px;border-radius:12px;border:1px solid #d8e4de">
+            <div class="f" style="flex:1;min-width:130px">
+              <label>من تاريخ</label>
+              <input type="date" id="d-from" value="${ui.dash.from}">
+            </div>
+            <div class="f" style="flex:1;min-width:130px">
+              <label>إلى تاريخ</label>
+              <input type="date" id="d-to" value="${ui.dash.to}">
+            </div>
+            <div class="f" style="flex:2;min-width:170px">
+              <label>تحديد صنف (اختياري)</label>
+              <select id="d-prod">
+                <option value="">كل الأصناف (${D.products.length})</option>
+                ${prodOptions}
+              </select>
+            </div>
+          </div>
+
+          <div class="donut-wrap">
+            <div class="donut-box">
+              <div class="donut-ring" style="${donutStyle}">
+                <div class="donut-hole">
+                  <b>${num(totalSalesQty)}</b>
+                  <span>إجمالي المباع</span>
+                </div>
+              </div>
+            </div>
+            <div class="donut-legend">
+              ${totalSalesQty > 0 ? legendHtml : '<p class="hint" style="text-align:center;margin:20px 0">لا توجد مبيعات في هذه الفترة / لهذا الصنف.</p>'}
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0">تنبيهات المخزون والتوالف</h2>
+          <div class="tw short">
+            <table>
+              <thead><tr><th>الصنف</th><th>السليم</th><th>التالف</th><th>الحالة</th></tr></thead>
+              <tbody>
+                ${[...neg, ...out, ...low, ...dmgRows.filter((r) => !neg.includes(r) && !out.includes(r) && !low.includes(r))]
+                  .slice(0, 25)
+                  .map((r) => `<tr>
+                    <td class="l">${r.product.id} — ${esc(r.product.name)}</td>
+                    <td><b>${r.bal}</b></td>
+                    <td class="${r.dmg > 0 ? 'ty-تالف' : 'zero'}">${r.dmg || 0}</td>
+                    <td>${statusTag(r.status)} ${r.dmg > 0 ? `<span class="tag t-تالف">تالف: ${r.dmg}</span>` : ''}</td>
+                  </tr>`)
+                  .join('') || '<tr><td colspan="4" class="hint">كل الأصناف في وضع ممتاز ولا توجد توالف</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <h2>آخر 10 حركات</h2>
+      <div class="tw short">
+        <table>
+          <thead><tr><th>التاريخ</th><th>النوع</th><th>الصنف</th><th>المقاس</th><th>الكود</th><th>الكمية</th><th>الجهة</th><th>بواسطة</th></tr></thead>
+          <tbody>
+            ${C.live(D).slice(-10).reverse().map((m) => {
+              const p = prod(m.productId);
+              return `<tr><td>${m.date}</td><td class="ty-${m.type}">${m.type}</td><td class="l">${p ? esc(p.name) : '?'}</td><td>${m.size}</td><td>${skuH(m.productId, m.size)}</td><td>${m.qty}</td><td>${esc(m.channel || '—')}</td><td><small class="hint">${esc(m.by || '—')}</small></td></tr>`;
+            }).join('') || '<tr><td colspan="8" class="hint">لسه مفيش حركات متسجلة</td></tr>'}
+          </tbody>
+        </table>
+      </div>`;
+
+    if ($('#dash-add')) $('#dash-add').onclick = () => go('entry');
+    if ($('#dash-stock')) $('#dash-stock').onclick = () => go('stock');
+    $('#d-from').onchange = (e) => { ui.dash.from = e.target.value; renderDash(); };
+    $('#d-to').onchange = (e) => { ui.dash.to = e.target.value; renderDash(); };
+    $('#d-prod').onchange = (e) => { ui.dash.prodId = e.target.value; renderDash(); };
+    if ($('#dash-clr')) $('#dash-clr').onclick = () => { ui.dash = { from: '', to: '', prodId: '' }; renderDash(); };
+  }
+
+  function renderEntry() {
+    if (!canAccessEntry()) return go(firstPermittedPage());
+    const allowedTypes = allowedTypesForUser();
+    const editing = editingId ? D.movements.find((m) => m.id === editingId) : null;
+    if (editing) {
+      ui.entry = { type: editing.type, date: editing.date, channel: editing.channel || '' };
+    } else if (!allowedTypes.includes(ui.entry.type) && allowedTypes.length > 0) {
+      ui.entry.type = allowedTypes[0];
+    }
+
+    const availChannels = allowedChannelsForUser();
+    if (ui.entry.channel && !availChannels.includes(ui.entry.channel)) {
+      ui.entry.channel = '';
+    }
+
+    const opts = D.products.map((p) => `<option value="${p.id} — ${esc(p.name)}">`).join('');
+    const typeButtons = [
+      ['وارد', 'in', '⬇ وارد (مشتريات)', 'addIn'],
+      ['منصرف', 'out', '⬆ منصرف (بيع)', 'addOut'],
+      ['مرتجع', 'ret', '↩ مرتجع', 'addRet'],
+      ['تالف', 'dmg', '🛠️ تالف (إعدام/عيب)', 'addDmg']
+    ].filter(([, , , permKey]) => editing || hasPerm(permKey));
+
+    $('#main').innerHTML = `
+      <div class="page-head">
+        <h1>${editing ? 'تعديل حركة' : 'تسجيل حركة جديدة'}</h1>
+      </div>
+      <div class="card">
+        <div class="row">
+          <div class="f"><label>نوع العملية</label>
+            <div class="seg" id="etype">
+              ${typeButtons.map(([t, c, l]) => `<button type="button" data-t="${t}" class="${ui.entry.type === t ? 'on ' + c : ''}">${l}</button>`).join('')}
+            </div>
+          </div>
+          <div class="f"><label>التاريخ</label><input type="date" id="edate" value="${ui.entry.date}"></div>
+          <div class="f" id="echwrap"><label id="echlbl">جهة البيع</label>
+            <select id="ech"><option value="">— اختار —</option>${availChannels.map((c) => `<option ${ui.entry.channel === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="f" style="flex:2;min-width:260px">
+            <label>الصنف (اكتب الاسم أو الكود زي 23 أو 23-L أو 123)</label>
+            <input id="eprod" list="plist" autocomplete="off" placeholder="ابحث بالاسم أو الكود...">
+            <datalist id="plist">${opts}</datalist>
+          </div>
+          <div class="f"><label>المقاس</label><select id="esize"></select></div>
+          <div class="f"><label>الكمية</label><input type="number" id="eqty" min="1" step="1" style="width:110px"></div>
+          <div class="f" style="flex:1;min-width:170px"><label id="enotelbl">ملاحظات</label><input id="enote" placeholder="اختياري"></div>
+        </div>
+        <div id="pinfo" class="pinfo"></div>
+        <div id="ewarn"></div>
+        <div class="row" style="margin-top:14px;margin-bottom:0">
+          <button class="btn big" id="esave">${editing ? 'حفظ التعديل' : 'تسجيل الحركة'}</button>
+          ${editing ? '<button class="btn sec" id="ecancel">إلغاء التعديل</button>' : ''}
+        </div>
+      </div>
+      <h2>آخر حركات متسجلة</h2>
+      <div class="tw short">
+        <table>
+          <thead><tr><th>التاريخ</th><th>النوع</th><th>الصنف</th><th>المقاس</th><th>الكود</th><th>الكمية</th><th>الجهة</th><th>ملاحظات</th></tr></thead>
+          <tbody>
+            ${C.live(D).slice(-8).reverse().map((m) => {
+              const p = prod(m.productId);
+              return `<tr><td>${m.date}</td><td class="ty-${m.type}">${m.type}</td><td class="l">${p ? esc(p.name) : '?'}</td><td>${m.size}</td><td>${skuH(m.productId, m.size)}</td><td>${m.qty}</td><td>${esc(m.channel || '—')}</td><td class="l">${esc(m.note || '')}</td></tr>`;
+            }).join('') || '<tr><td colspan="8" class="hint">لسه مفيش حركات</td></tr>'}
+          </tbody>
+        </table>
+      </div>`;
+
+    let selP = null;
+    const syncChannelVis = () => {
+      const needCh = ui.entry.type === 'منصرف' || ui.entry.type === 'مرتجع';
+      $('#echwrap').style.display = needCh ? '' : 'none';
+      if (needCh) {
+        $('#echlbl').textContent = ui.entry.type === 'مرتجع' ? 'جهة المرتجع' : 'جهة البيع';
+      }
+      $('#enotelbl').textContent = ui.entry.type === 'تالف' ? 'سبب التلف (عيب تصنيع / قطع / بقعة...)' : 'ملاحظات';
+      $('#enote').placeholder = ui.entry.type === 'تالف' ? 'اكتب سبب التلف هنا...' : 'اختياري';
+    };
+    syncChannelVis();
+
+    $('#etype').querySelectorAll('button').forEach((b) => (b.onclick = () => {
+      ui.entry.type = b.dataset.t;
+      $('#etype').querySelectorAll('button').forEach((x) => (x.className = ''));
+      b.className = 'on ' + ({ وارد: 'in', منصرف: 'out', مرتجع: 'ret', تالف: 'dmg' }[ui.entry.type]);
+      syncChannelVis(); checkWarn();
+    }));
+
+    function selectProduct(p, size) {
+      selP = p;
+      const s = $('#esize');
+      if (!p) { s.innerHTML = ''; $('#pinfo').innerHTML = ''; checkWarn(); return; }
+      s.innerHTML = p.sizes.map((x) => `<option ${x === size ? 'selected' : ''}>${x}</option>`).join('');
+      if (!size && p.sizes.length === 1) s.value = p.sizes[0];
+      const map = C.stockMap(D);
+      const chips = p.sizes.map((x) => {
+        const b = C.balOf(map, p.id, x);
+        const dm = C.dmgOf(map, p.id, x);
+        return `<span class="chip ${b < 0 ? 'neg' : b === 0 ? 'z' : ''}">${x}: <b>${b}</b></span>` +
+               (dm > 0 ? `<span class="chip dmg">${x} تالف: <b>${dm}</b></span>` : '');
+      }).join('');
+      const priceText = (p.price !== null && p.price !== undefined) ? ` · السعر: <b>${num(p.price)} ج.م</b>` : '';
+      const amzText = (p.amazonPrice !== null && p.amazonPrice !== undefined) ? ` · أمازون: <b>${num(p.amazonPrice)} ج.م</b>` : '';
+      $('#pinfo').innerHTML = `<div class="hint">${esc(p.category)} · كود الصنف: <b>${p.id}</b>${priceText}${amzText}</div><div class="chips">${chips}</div>`;
+      checkWarn();
+    }
+
+    function checkWarn() {
+      const m = { date: $('#edate').value, type: ui.entry.type, productId: selP?.id, size: $('#esize').value, qty: +$('#eqty').value, channel: $('#ech').value };
+      const { warnings } = C.validateMovement(D, m, editingId);
+      $('#ewarn').innerHTML = warnings.map((w) => `<div class="warnbox">⚠ ${esc(w)}</div>`).join('');
+    }
+
+    const onProdInput = () => {
+      const r = C.parseProduct(D, $('#eprod').value);
+      selectProduct(r ? r.product : null, r ? r.size : null);
+      if (r && r.size) $('#eqty').focus();
+    };
+    $('#eprod').oninput = onProdInput;
+    $('#eprod').onchange = onProdInput;
+    $('#esize').onchange = checkWarn;
+    $('#eqty').oninput = checkWarn;
+    $('#edate').onchange = () => (ui.entry.date = $('#edate').value);
+    $('#ech').onchange = () => (ui.entry.channel = $('#ech').value);
+
+    if (editing) {
+      const p = prod(editing.productId);
+      if (p) { $('#eprod').value = `${p.id} — ${p.name}`; selectProduct(p, editing.size); }
+      $('#eqty').value = editing.qty;
+      $('#enote').value = editing.note || '';
+      $('#ecancel').onclick = () => { editingId = null; go('moves'); };
+    } else {
+      $('#eprod').focus();
+    }
+
+    $('#esave').onclick = async () => {
+      const m = {
+        id: editing ? editing.id : C.uid(),
+        date: $('#edate').value,
+        type: ui.entry.type,
+        productId: selP ? selP.id : null,
+        size: $('#esize').value,
+        qty: Number($('#eqty').value),
+        channel: (ui.entry.type === 'منصرف' || ui.entry.type === 'مرتجع') ? $('#ech').value : '',
+        note: $('#enote').value.trim(),
+        by: currentUser ? currentUser.name : 'مستخدم',
+        createdAt: editing ? editing.createdAt : new Date().toISOString(),
+      };
+      const { errors } = C.validateMovement(D, m, editingId);
+      if (errors.length) return toast(errors[0], true);
+      if (editing) {
+        const idx = D.movements.findIndex((x) => x.id === editing.id);
+        const oldM = D.movements[idx];
+        D.movements[idx] = m;
+        addAuditLog('تعديل حركة', `${selP ? selP.name : ''} (${m.size})`, `تعديل من (${oldM.type}: ${oldM.qty}) إلى (${m.type}: ${m.qty}) بتاريخ ${m.date}`);
+        editingId = null;
+        await save();
+        toast('تم تعديل الحركة');
+        go('moves');
+      } else {
+        D.movements.push(m);
+        addAuditLog(`تسجيل ${m.type}`, `${selP ? selP.name : ''} (${m.size})`, `الكمية: ${m.qty}${m.channel ? ' · الجهة: ' + m.channel : ''}${m.note ? ' · ' + m.note : ''}`);
+        await save();
+        toast(`تم تسجيل ${m.type}: ${selP.name} (${m.size}) × ${m.qty}`);
+        $('#eprod').value = ''; $('#eqty').value = ''; $('#enote').value = '';
+        selectProduct(null, null); $('#eprod').focus();
+        renderEntry();
+      }
+    };
+  }
+
+  function renderStock() {
+    if (!hasPerm('viewStock')) return go(firstPermittedPage());
+    const sizes = D.settings.sizes;
+    const all = C.stockRows(D);
+    const list = all.filter((r) => {
+      if (ui.stock.cat && r.product.category !== ui.stock.cat) return false;
+      if (ui.stock.st && r.status !== ui.stock.st) return false;
+      if (ui.stock.q) {
+        const q = ui.stock.q.trim();
+        if (!r.product.name.includes(q) && String(r.product.id) !== q) return false;
+      }
+      return true;
+    });
+    const sum = { in: 0, out: 0, ret: 0, dmg: 0, bal: 0 };
+    for (const r of list) { sum.in += r.in; sum.out += r.out; sum.ret += r.ret; sum.dmg += r.dmg; sum.bal += r.bal; }
+
+    $('#main').innerHTML = `
+      <div class="page-head">
+        <h1>المخزون الحالي</h1>
+        <div class="row no-print" style="margin:0">
+          ${hasPerm('exportExcel') ? `<button class="btn sec" id="sx">📥 تصدير شيت Excel</button>` : ''}
+          <button class="btn sec" onclick="window.print()">🖨️ طباعة</button>
+        </div>
+      </div>
+      <div class="row no-print">
+        <input id="sq" placeholder="بحث بالاسم أو الكود..." value="${esc(ui.stock.q)}" style="min-width:220px">
+        <select id="scat"><option value="">كل الفئات</option>${D.settings.categories.map((c) => `<option ${ui.stock.cat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+        <select id="sst"><option value="">كل الحالات</option>${['متوفر', 'منخفض', 'نافد', 'سالب', 'بدون حركة'].map((s) => `<option ${ui.stock.st === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
+      </div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>#</th><th>الصنف</th><th>الفئة</th><th>السعر</th>${sizes.map((s) => `<th>${s}</th>`).join('')}<th>وارد</th><th>منصرف</th><th>مرتجع</th><th>تالف</th><th>الرصيد السليم</th><th>الحالة</th></tr></thead>
+          <tbody>
+            ${list.map((r) => `<tr>
+              <td>${r.product.id}</td><td class="l">${esc(r.product.name)}</td><td>${esc(r.product.category)}</td>
+              <td>${fmtPrice(r.product.price)}</td>
+              ${sizes.map((s) => balCell(r.bySize[s])).join('')}
+              <td>${r.in}</td><td>${r.out}</td><td>${r.ret}</td>
+              <td class="${r.dmg > 0 ? 'ty-تالف' : 'zero'}">${r.dmg || 0}</td>
+              <td><b>${r.bal}</b></td><td>${statusTag(r.status)}</td>
+            </tr>`).join('')}
+          </tbody>
+          <tfoot><tr style="background:var(--sage-tint);font-weight:700"><td colspan="4">الإجمالي (${list.length} صنف)</td><td colspan="${sizes.length}"></td><td>${sum.in}</td><td>${sum.out}</td><td>${sum.ret}</td><td class="ty-تالف">${sum.dmg}</td><td>${sum.bal}</td><td></td></tr></tfoot>
+        </table>
+      </div>`;
+
+    $('#sq').oninput = (e) => { ui.stock.q = e.target.value; renderStock(); $('#sq').focus(); $('#sq').setSelectionRange(99, 99); };
+    $('#scat').onchange = (e) => { ui.stock.cat = e.target.value; renderStock(); };
+    $('#sst').onchange = (e) => { ui.stock.st = e.target.value; renderStock(); };
+    if ($('#sx')) {
+      $('#sx').onclick = () => {
+        const headers = ['الكود', 'الصنف', 'الفئة', 'السعر', ...sizes, 'وارد', 'منصرف', 'مرتجع', 'تالف', 'الرصيد السليم', 'الحالة'];
+        const rows = list.map((r) => [
+          r.product.id,
+          r.product.name,
+          r.product.category,
+          r.product.price ?? '',
+          ...sizes.map((s) => r.bySize[s] ?? ''),
+          r.in, r.out, r.ret, r.dmg, r.bal, r.status
+        ]);
+        const totalsRow = ['الإجمالي', `${list.length} صنف`, '', '', ...sizes.map(() => ''), sum.in, sum.out, sum.ret, sum.dmg, sum.bal, ''];
+        downloadExcel({
+          filename: `sports-khana-stock-${C.today()}.xls`,
+          title: 'تقرير جرد المخزون الحالي',
+          subtitle: `الفئة: ${ui.stock.cat || 'الكل'} | الحالة: ${ui.stock.st || 'الكل'} | التاريخ: ${C.today()}`,
+          headers, rows, totalsRow
+        });
+      };
+    }
+  }
+
+  function renderDamaged() {
+    if (!hasPerm('viewDamaged')) return go(firstPermittedPage());
+    const sizes = D.settings.sizes;
+    const all = C.stockRows(D).filter((r) => r.dmg > 0);
+    const list = all.filter((r) => {
+      if (ui.damaged.cat && r.product.category !== ui.damaged.cat) return false;
+      if (ui.damaged.q) {
+        const q = ui.damaged.q.trim();
+        if (!r.product.name.includes(q) && String(r.product.id) !== q) return false;
+      }
+      return true;
+    });
+
+    const totalDmgPieces = list.reduce((a, r) => a + r.dmg, 0);
+    const totalDmgCost = list.reduce((a, r) => a + (r.product.price ? r.dmg * r.product.price : 0), 0);
+    const dmgMoves = C.live(D).filter((m) => m.type === 'تالف').slice().reverse();
+
+    $('#main').innerHTML = `
+      <div class="page-head">
+        <h1>🛠️ إدارة التوالف والعيوب</h1>
+        <div class="row no-print" style="margin:0">
+          ${hasPerm('addDmg') ? `<button class="btn dmg" id="dmg-new">+ تسجيل قطعة تالفة</button>` : ''}
+          ${hasPerm('exportExcel') ? `<button class="btn sec" id="dmg-exp">📥 تصدير Excel</button>` : ''}
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi dmg"><span>إجمالي القطع التالفة</span><b>${num(totalDmgPieces)}</b></div>
+        <div class="kpi"><span>عدد الأصناف المتضررة</span><b>${num(list.length)}</b></div>
+        <div class="kpi bad"><span>قيمة التوالف التقديرية</span><b>${num(totalDmgCost)} <small style="font-size:13px">ج.م</small></b></div>
+      </div>
+
+      <div class="row no-print" style="margin-top:12px">
+        <input id="dq" placeholder="بحث في التوالف بالاسم أو الكود..." value="${esc(ui.damaged.q)}" style="min-width:240px">
+        <select id="dcat"><option value="">كل الفئات</option>${D.settings.categories.map((c) => `<option ${ui.damaged.cat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+      </div>
+
+      <h2>رصيد التوالف حسب الصنف والمقاس</h2>
+      <div class="tw short">
+        <table>
+          <thead><tr><th>#</th><th>الصنف</th><th>الفئة</th>${sizes.map((s) => `<th>${s}</th>`).join('')}<th>إجمالي التالف</th><th>السليم المتاح</th><th>إجراء</th></tr></thead>
+          <tbody>
+            ${list.map((r) => `<tr>
+              <td>${r.product.id}</td>
+              <td class="l"><b>${esc(r.product.name)}</b></td>
+              <td>${esc(r.product.category)}</td>
+              ${sizes.map((s) => {
+                const v = r.dmgBySize[s];
+                return v === undefined ? '<td class="zero">—</td>' : `<td class="${v > 0 ? 'ty-تالف' : 'zero'}">${v}</td>`;
+              }).join('')}
+              <td><span class="tag t-تالف">${r.dmg} قطعة</span></td>
+              <td><b>${r.bal}</b></td>
+              <td class="no-print">
+                ${hasPerm('addDmg')
+                  ? `<button class="btn sec sm" data-fix="${r.product.id}">إرجاع للسليم</button>`
+                  : '<span class="zero">—</span>'}
+              </td>
+            </tr>`).join('') || '<tr><td colspan="' + (sizes.length + 6) + '" class="hint">لا توجد قطع تالفة مسجلة حالياً 🎉</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>سجل حركات التوالف</h2>
+      <div class="tw short">
+        <table>
+          <thead><tr><th>التاريخ</th><th>الصنف</th><th>المقاس</th><th>الكود</th><th>الكمية التالفة</th><th>سبب التلف / ملاحظات</th><th>بواسطة</th><th class="no-print">إجراءات</th></tr></thead>
+          <tbody>
+            ${dmgMoves.map((m) => {
+              const p = prod(m.productId);
+              const acts = [];
+              if (hasPerm('editMoves')) acts.push(`<button class="btn sec sm" data-ed="${m.id}">تعديل</button>`);
+              if (hasPerm('deleteMoves')) acts.push(`<button class="btn bad sm" data-del="${m.id}">حذف</button>`);
+              return `<tr>
+                <td>${m.date}</td>
+                <td class="l">${p ? esc(p.name) : '?'}</td>
+                <td>${m.size}</td>
+                <td>${skuH(m.productId, m.size)}</td>
+                <td class="ty-تالف">${m.qty}</td>
+                <td class="l">${esc(m.note || '—')}</td>
+                <td><small class="hint">${esc(m.by || '—')}</small></td>
+                <td class="no-print">${acts.length ? acts.join(' ') : '<span class="zero">—</span>'}</td>
+              </tr>`;
+            }).join('') || '<tr><td colspan="8" class="hint">لا يوجد سجل توالف</td></tr>'}
+          </tbody>
+        </table>
+      </div>`;
+
+    if ($('#dmg-new')) {
+      $('#dmg-new').onclick = () => {
+        ui.entry.type = 'تالف';
+        editingId = null;
+        go('entry');
+      };
+    }
+    $('#dq').oninput = (e) => { ui.damaged.q = e.target.value; renderDamaged(); $('#dq').focus(); $('#dq').setSelectionRange(99, 99); };
+    $('#dcat').onchange = (e) => { ui.damaged.cat = e.target.value; renderDamaged(); };
+
+    $('#main').querySelectorAll('[data-fix]').forEach((b) => (b.onclick = () => {
+      if (!hasPerm('addDmg')) return toast('ليس لديك صلاحية معالجة التوالف', true);
+      const pid = +b.dataset.fix;
+      const p = prod(pid);
+      const map = C.stockMap(D);
+      const dmgSizes = p.sizes.filter((s) => C.dmgOf(map, pid, s) > 0);
+      if (!dmgSizes.length) return;
+      $('#modal').classList.remove('hidden');
+      $('#modal').innerHTML = `<div class="mbox">
+        <h2 style="margin-top:0">إرجاع قطع من التالف إلى المخزون السليم</h2>
+        <p class="hint">الصنف: <b>${esc(p.name)}</b></p>
+        <div class="row">
+          <div class="f"><label>المقاس التالف</label>
+            <select id="fx-sz">${dmgSizes.map((s) => `<option value="${s}">${s} (تالف: ${C.dmgOf(map, pid, s)})</option>`).join('')}</select>
+          </div>
+          <div class="f"><label>الكمية المراد إرجاعها للسليم</label>
+            <input id="fx-qty" type="number" min="1" value="1" style="width:120px">
+          </div>
+        </div>
+        <div class="row" style="margin:0">
+          <button class="btn" id="fx-save">تأكيد الإرجاع للسليم</button>
+          <button class="btn sec" data-close="1">إلغاء</button>
+        </div>
+      </div>`;
+      $('#fx-save').onclick = async () => {
+        const sz = $('#fx-sz').value;
+        const maxD = C.dmgOf(map, pid, sz);
+        let q = Math.floor(Number($('#fx-qty').value));
+        if (!q || q <= 0 || q > maxD) return toast(`الكمية لازم تكون بين 1 و ${maxD}`, true);
+
+        let rem = q;
+        for (let i = D.movements.length - 1; i >= 0 && rem > 0; i--) {
+          const m = D.movements[i];
+          if (!m.deleted && m.type === 'تالف' && m.productId === pid && m.size === sz) {
+            if (m.qty <= rem) {
+              rem -= m.qty;
+              m.deleted = true;
+            } else {
+              m.qty -= rem;
+              rem = 0;
+            }
+          }
+        }
+        addAuditLog('معالجة تالف', `${p.name} (${sz})`, `إرجاع ${q} قطعة من التالف إلى الرصيد السليم`);
+        await save();
+        closeModal();
+        toast(`تم إرجاع ${q} قطعة (${sz}) إلى الرصيد السليم`);
+        renderDamaged();
+      };
+    }));
+
+    $('#main').querySelectorAll('[data-ed]').forEach((b) => (b.onclick = () => {
+      if (!hasPerm('editMoves')) return toast('ليس لديك صلاحية التعديل', true);
+      editingId = b.dataset.ed; go('entry');
+    }));
+    $('#main').querySelectorAll('[data-del]').forEach((b) => (b.onclick = async () => {
+      if (!hasPerm('deleteMoves')) return toast('ليس لديك صلاحية الحذف', true);
+      if (!confirm('حذف حركة التلف دي؟')) return;
+      const mv = D.movements.find((x) => x.id === b.dataset.del);
+      if (mv) {
+        mv.deleted = true;
+        const p = prod(mv.productId);
+        addAuditLog('حذف حركة تالف', `${p ? p.name : ''} (${mv.size})`, `حذف حركة تالف بكمية ${mv.qty} بتاريخ ${mv.date}`);
+      }
+      await save(); toast('تم الحذف'); renderDamaged();
+    }));
+
+    if ($('#dmg-exp')) {
+      $('#dmg-exp').onclick = () => {
+        const headers = ['الكود', 'الصنف', 'الفئة', ...sizes, 'إجمالي التالف', 'الرصيد السليم'];
+        const rows = list.map((r) => [
+          r.product.id, r.product.name, r.product.category,
+          ...sizes.map((s) => r.dmgBySize[s] ?? 0),
+          r.dmg, r.bal
+        ]);
+        downloadExcel({
+          filename: `sports-khana-damaged-${C.today()}.xls`,
+          title: 'تقرير التوالف بالمخزن',
+          subtitle: `إجمالي القطع التالفة: ${totalDmgPieces} | التاريخ: ${C.today()}`,
+          headers, rows
+        });
+      };
+    }
+  }
+
+  function renderMoves() {
+    if (!hasPerm('viewMoves')) return go(firstPermittedPage());
+    const list = C.live(D).filter((m) => {
+      if (ui.moves.type && m.type !== ui.moves.type) return false;
+      if (ui.moves.ch && m.channel !== ui.moves.ch) return false;
+      if (ui.moves.from && m.date < ui.moves.from) return false;
+      if (ui.moves.to && m.date > ui.moves.to) return false;
+      if (ui.moves.q) {
+        const q = ui.moves.q.trim();
+        const p = prod(m.productId);
+        if (!(p && p.name.includes(q)) && !C.sku(m.productId, m.size).includes(q) && !(m.note || '').includes(q)) return false;
+      }
+      return true;
+    }).slice().reverse();
+
+    const canEdit = hasPerm('editMoves');
+    const canDel = hasPerm('deleteMoves');
+
+    $('#main').innerHTML = `
+      <div class="page-head">
+        <h1>سجل الحركات (${list.length})</h1>
+        <div class="row no-print" style="margin:0">
+          ${hasPerm('exportExcel') ? `<button class="btn sec" id="mx">📥 تصدير شيت Excel</button>` : ''}
+        </div>
+      </div>
+      <div class="row no-print">
+        <input id="mq" placeholder="بحث بالصنف أو الكود أو الملاحظات..." value="${esc(ui.moves.q)}" style="min-width:210px">
+        <select id="mt"><option value="">كل الأنواع</option>${C.TYPES.map((t) => `<option ${ui.moves.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
+        <select id="mch"><option value="">كل الجهات</option>${D.settings.channels.map((c) => `<option ${ui.moves.ch === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+        <div class="f"><label>من</label><input type="date" id="mf" value="${ui.moves.from}"></div>
+        <div class="f"><label>إلى</label><input type="date" id="mto" value="${ui.moves.to}"></div>
+        <button class="btn sec" id="mclr">مسح</button>
+      </div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>التاريخ</th><th>اليوم</th><th>النوع</th><th>الصنف</th><th>المقاس</th><th>الكود</th><th>الكمية</th><th>الجهة</th><th>ملاحظات</th><th>بواسطة</th><th class="no-print">إجراءات</th></tr></thead>
+          <tbody>
+            ${list.slice(0, 500).map((m) => {
+              const p = prod(m.productId);
+              const acts = [];
+              if (canEdit) acts.push(`<button class="btn sec sm" data-ed="${m.id}">تعديل</button>`);
+              if (canDel) acts.push(`<button class="btn bad sm" data-del="${m.id}">حذف</button>`);
+              return `<tr><td>${m.date}</td><td>${C.dayName(m.date)}</td><td class="ty-${m.type}">${m.type}</td><td class="l">${p ? esc(p.name) : '?'}</td><td>${m.size}</td><td>${skuH(m.productId, m.size)}</td><td><b>${m.qty}</b></td><td>${esc(m.channel || '—')}</td><td class="l">${esc(m.note || '')}</td><td><small class="hint">${esc(m.by || '—')}</small></td><td class="no-print">${acts.length ? acts.join(' ') : '<span class="zero">—</span>'}</td></tr>`;
+            }).join('') || '<tr><td colspan="11" class="hint">مفيش حركات مطابقة</td></tr>'}
+          </tbody>
+        </table>
+      </div>`;
+
+    $('#mq').oninput = (e) => { ui.moves.q = e.target.value; renderMoves(); $('#mq').focus(); $('#mq').setSelectionRange(99, 99); };
+    $('#mt').onchange = (e) => { ui.moves.type = e.target.value; renderMoves(); };
+    $('#mch').onchange = (e) => { ui.moves.ch = e.target.value; renderMoves(); };
+    $('#mf').onchange = (e) => { ui.moves.from = e.target.value; renderMoves(); };
+    $('#mto').onchange = (e) => { ui.moves.to = e.target.value; renderMoves(); };
+    $('#mclr').onclick = () => { ui.moves = { q: '', type: '', ch: '', from: '', to: '' }; renderMoves(); };
+    $('#main').querySelectorAll('[data-ed]').forEach((b) => (b.onclick = () => {
+      if (!hasPerm('editMoves')) return toast('ليس لديك صلاحية التعديل', true);
+      editingId = b.dataset.ed; go('entry');
+    }));
+    $('#main').querySelectorAll('[data-del]').forEach((b) => (b.onclick = async () => {
+      if (!hasPerm('deleteMoves')) return toast('ليس لديك صلاحية الحذف', true);
+      if (!confirm('حذف الحركة دي؟')) return;
+      const mv = D.movements.find((x) => x.id === b.dataset.del);
+      if (mv) {
+        mv.deleted = true;
+        const p = prod(mv.productId);
+        addAuditLog('حذف حركة', `${p ? p.name : ''} (${mv.size})`, `حذف حركة (${mv.type}) بكمية ${mv.qty} بتاريخ ${mv.date}`);
+      }
+      await save(); toast('تم الحذف'); renderMoves();
+    }));
+    if ($('#mx')) {
+      $('#mx').onclick = () => {
+        const headers = ['التاريخ', 'اليوم', 'النوع', 'كود الصنف', 'اسم الصنف', 'المقاس', 'SKU', 'الكمية', 'الجهة', 'ملاحظات', 'بواسطة'];
+        const rows = list.map((m) => [
+          m.date, C.dayName(m.date), m.type, m.productId,
+          prod(m.productId)?.name || '', m.size, C.sku(m.productId, m.size), m.qty, m.channel || '', m.note || '', m.by || ''
+        ]);
+        downloadExcel({
+          filename: `sports-khana-movements-${C.today()}.xls`,
+          title: 'سجل حركات المخزون',
+          subtitle: `عدد الحركات: ${list.length} | التاريخ: ${C.today()}`,
+          headers, rows
+        });
+      };
+    }
+  }
+
+  function renderSales() {
+    if (!hasPerm('viewSales')) return go(firstPermittedPage());
+    const ch = D.settings.channels;
+    const { rows, totals, values } = C.salesReport(D, ui.sales.from, ui.sales.to);
+    const outAll = ch.reduce((a, c) => a + totals.out[c], 0);
+    const retAll = ch.reduce((a, c) => a + totals.ret[c], 0);
+    const canSeeSalesVal = hasPerm('viewSalesValue');
+
+    const salesValKpis = canSeeSalesVal
+      ? `
+        <div class="kpis" style="margin-bottom:14px">
+          <div class="kpi ok"><span>إجمالي القطع المباعة</span><b>${num(outAll)}</b></div>
+          <div class="kpi warn"><span>إجمالي المرتجعات</span><b>${num(retAll)}</b></div>
+          <div class="kpi"><span>صافي القطع المباعة</span><b>${num(outAll - retAll)}</b></div>
+          <div class="kpi accent"><span>💵 إجمالي قيمة المبيعات</span><b>${num(values.outTotal)} <small style="font-size:13px">ج.م</small></b></div>
+          <div class="kpi ok"><span>💰 صافي قيمة المبيعات</span><b>${num(values.netTotal)} <small style="font-size:13px">ج.م</small></b></div>
+        </div>
+      `
+      : '';
+
+    $('#main').innerHTML = `
+      <div class="page-head">
+        <h1>المبيعات والمرتجع حسب الجهة</h1>
+        <div class="row no-print" style="margin:0">
+          ${hasPerm('exportExcel') ? `<button class="btn sec" id="slx">📥 تصدير شيت Excel</button>` : ''}
+        </div>
+      </div>
+      <div class="row no-print">
+        <div class="f"><label>من تاريخ</label><input type="date" id="sf" value="${ui.sales.from}"></div>
+        <div class="f"><label>إلى تاريخ</label><input type="date" id="sto" value="${ui.sales.to}"></div>
+        <button class="btn sec" id="sclr">كل الفترات</button>
+      </div>
+      ${salesValKpis}
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th rowspan="2">#</th><th rowspan="2">الصنف</th><th colspan="${ch.length + 1}">المبيعات (منصرف)</th><th colspan="${ch.length + 1}">المرتجع</th><th rowspan="2">صافي القطع</th>${canSeeSalesVal ? '<th rowspan="2">صافي القيمة</th>' : ''}</tr>
+            <tr>${ch.map((c) => `<th>${esc(c)}</th>`).join('')}<th>الإجمالي</th>${ch.map((c) => `<th>${esc(c)}</th>`).join('')}<th>الإجمالي</th></tr>
+          </thead>
+          <tbody>
+            ${rows.map((r) => `<tr>
+              <td>${r.product.id}</td><td class="l">${esc(r.product.name)}</td>
+              ${ch.map((c) => `<td>${r.out[c] || '<span class="zero">0</span>'}</td>`).join('')}<td><b>${r.outT}</b></td>
+              ${ch.map((c) => `<td>${r.ret[c] || '<span class="zero">0</span>'}</td>`).join('')}<td><b>${r.retT}</b></td>
+              <td><b>${r.net}</b></td>
+              ${canSeeSalesVal ? `<td><b style="color:var(--ok)">${num(r.netVal)} ج.م</b></td>` : ''}
+            </tr>`).join('') || `<tr><td colspan="${ch.length * 2 + (canSeeSalesVal ? 6 : 5)}" class="hint">مفيش مبيعات أو مرتجعات في الفترة دي</td></tr>`}
+          </tbody>
+          <tfoot><tr style="background:var(--sage-tint);font-weight:700">
+            <td colspan="2">الإجمالي</td>
+            ${ch.map((c) => `<td>${totals.out[c]}</td>`).join('')}<td>${outAll}</td>
+            ${ch.map((c) => `<td>${totals.ret[c]}</td>`).join('')}<td>${retAll}</td>
+            <td>${outAll - retAll}</td>
+            ${canSeeSalesVal ? `<td style="color:var(--ok)">${num(values.netTotal)} ج.م</td>` : ''}
+          </tr></tfoot>
+        </table>
+      </div>`;
+
+    $('#sf').onchange = (e) => { ui.sales.from = e.target.value; renderSales(); };
+    $('#sto').onchange = (e) => { ui.sales.to = e.target.value; renderSales(); };
+    $('#sclr').onclick = () => { ui.sales = { from: '', to: '' }; renderSales(); };
+    if ($('#slx')) {
+      $('#slx').onclick = () => {
+        const headers = [
+          'الكود', 'الصنف',
+          ...ch.map((c) => `مبيعات - ${c}`), 'إجمالي المبيعات',
+          ...ch.map((c) => `مرتجع - ${c}`), 'إجمالي المرتجع',
+          'صافي القطع',
+          ...(canSeeSalesVal ? ['صافي القيمة (ج.م)'] : [])
+        ];
+        const xlsRows = rows.map((r) => [
+          r.product.id, r.product.name,
+          ...ch.map((c) => r.out[c] || 0), r.outT,
+          ...ch.map((c) => r.ret[c] || 0), r.retT,
+          r.net,
+          ...(canSeeSalesVal ? [r.netVal] : [])
+        ]);
+        const totalsRow = [
+          'الإجمالي', '',
+          ...ch.map((c) => totals.out[c]), outAll,
+          ...ch.map((c) => totals.ret[c]), retAll,
+          outAll - retAll,
+          ...(canSeeSalesVal ? [values.netTotal] : [])
+        ];
+        downloadExcel({
+          filename: `sports-khana-sales-${C.today()}.xls`,
+          title: 'تقرير المبيعات والمرتجعات حسب القناة',
+          subtitle: `الفترة: من (${ui.sales.from || 'البداية'}) إلى (${ui.sales.to || 'الآن'})`,
+          headers, rows: xlsRows, totalsRow
+        });
+      };
+    }
+  }
+
+  function renderProducts() {
+    if (!hasPerm('viewProducts')) return go(firstPermittedPage());
+    const map = C.stockMap(D);
+    const list = D.products.filter((p) => {
+      if (ui.prod.cat && p.category !== ui.prod.cat) return false;
+      if (ui.prod.q) {
+        const q = ui.prod.q.trim();
+        if (!p.name.includes(q) && String(p.id) !== q) return false;
+      }
+      return true;
+    });
+
+    const canManage = hasPerm('manageProducts');
+
+    $('#main').innerHTML = `
+      <div class="page-head">
+        <h1>الأصناف والأسعار (${list.length})</h1>
+        <div class="row no-print" style="margin:0">
+          ${canManage ? `<button class="btn" id="padd">+ إضافة صنف جديد</button>` : ''}
+          ${hasPerm('exportExcel') ? `<button class="btn sec" id="pexp">📥 تصدير شيت Excel</button>` : ''}
+        </div>
+      </div>
+      <div class="row no-print">
+        <input id="pq" placeholder="بحث..." value="${esc(ui.prod.q)}" style="min-width:210px">
+        <select id="pcat"><option value="">كل الفئات</option>${D.settings.categories.map((c) => `<option ${ui.prod.cat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+      </div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>الكود</th><th>اسم الصنف</th><th>الفئة</th><th>سعر القطعة</th><th>سعر أمازون</th><th>المقاسات والكميات</th>${canManage ? '<th>تعديل</th>' : ''}</tr></thead>
+          <tbody>
+            ${list.map((p) => {
+              const szSummary = p.sizes.map((s) => `${s}: <b>${C.balOf(map, p.id, s)}</b>`).join(' · ');
+              return `<tr>
+                <td><b>${p.id}</b></td>
+                <td class="l">${esc(p.name)}</td>
+                <td>${esc(p.category)}</td>
+                <td>${fmtPrice(p.price)}</td>
+                <td>${fmtPrice(p.amazonPrice, 'amz')}</td>
+                <td style="font-size:12.5px">${szSummary}</td>
+                ${canManage ? `<td><button class="btn sec sm" data-ed="${p.id}">تعديل الصنف والكميات</button></td>` : ''}
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>`;
+
+    $('#pq').oninput = (e) => { ui.prod.q = e.target.value; renderProducts(); $('#pq').focus(); $('#pq').setSelectionRange(99, 99); };
+    $('#pcat').onchange = (e) => { ui.prod.cat = e.target.value; renderProducts(); };
+    if ($('#padd')) $('#padd').onclick = () => productModal(null);
+    if (canManage) {
+      $('#main').querySelectorAll('[data-ed]').forEach((b) => (b.onclick = () => productModal(prod(+b.dataset.ed))));
+    }
+    if ($('#pexp')) {
+      $('#pexp').onclick = () => {
+        const headers = ['الكود', 'اسم الصنف', 'الفئة', 'سعر القطعة (ج.م)', 'سعر أمازون (ج.م)', 'المقاسات المتاحة'];
+        const rows = list.map((p) => [p.id, p.name, p.category, p.price ?? '', p.amazonPrice ?? '', p.sizes.join(' - ')]);
+        downloadExcel({
+          filename: `sports-khana-products-${C.today()}.xls`,
+          title: 'قائمة الأصناف والأسعار',
+          subtitle: `عدد الأصناف: ${list.length} | التاريخ: ${C.today()}`,
+          headers, rows
+        });
+      };
+    }
+  }
+
+  function productModal(p) {
+    if (!hasPerm('manageProducts')) return toast('ليس لديك صلاحية تعديل الأصناف', true);
+    const isNew = !p;
+    const id = isNew ? C.nextProductId(D) : p.id;
+    const sz = isNew ? ['M', 'L', 'XL', '2XL', '3XL'] : p.sizes;
+    const map = C.stockMap(D);
+
+    const buildQtyCells = (selectedSizes) => {
+      return selectedSizes.map((s) => {
+        const cur = isNew ? 0 : C.balOf(map, id, s);
+        return `
+          <div class="qty-cell">
+            <div class="sz-lbl">${esc(s)}</div>
+            <input type="number" step="1" data-qsz="${esc(s)}" value="${cur}">
+          </div>
+        `;
+      }).join('');
+    };
+
+    $('#modal').classList.remove('hidden');
+    $('#modal').innerHTML = `<div class="mbox">
+      <h2 style="margin-top:0">${isNew ? 'إضافة صنف جديد' : 'تعديل الصنف #' + id}</h2>
+      <div class="row">
+        <div class="f"><label>الكود</label><input id="mpid" type="number" value="${id}" ${isNew ? '' : 'disabled'} style="width:95px"></div>
+        <div class="f" style="flex:1;min-width:210px"><label>اسم الصنف</label><input id="mpname" value="${esc(p ? p.name : '')}"></div>
+        <div class="f"><label>الفئة</label><select id="mpcat">${D.settings.categories.map((c) => `<option ${p && p.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+      </div>
+      <div class="row">
+        <div class="f" style="flex:1"><label>سعر القطعة (ج.م)</label><input id="mpprice" type="number" min="0" step="1" placeholder="اختياري" value="${p && p.price !== null && p.price !== undefined ? p.price : ''}"></div>
+        <div class="f" style="flex:1"><label>سعر أمازون (ج.م)</label><input id="mpamz" type="number" min="0" step="1" placeholder="اختياري" value="${p && p.amazonPrice !== null && p.amazonPrice !== undefined ? p.amazonPrice : ''}"></div>
+      </div>
+      <label>المقاسات المتاحة</label>
+      <div class="checks" id="mpsz">${D.settings.sizes.map((s) => `<label><input type="checkbox" value="${s}" ${sz.includes(s) ? 'checked' : ''}> ${s}</label>`).join('')}</div>
+
+      <label style="margin-top:8px">📦 الكميات السليمة الحالية بالمخزن (يمكنك تعديل أي مقاس مباشرة)</label>
+      <div class="qty-grid" id="mpqtys">${buildQtyCells(sz)}</div>
+      <div class="hint" style="margin-top:4px">أي تعديل في الرقم هنا يتم تسجيله تلقائياً كحركة تسوية جردية ليظل سجل المخزون متطابقاً 100%.</div>
+
+      <div class="row" style="margin-top:16px;margin-bottom:0">
+        <button class="btn" id="mpsave">حفظ التعديلات</button>
+        <button class="btn sec" data-close="1">إلغاء</button>
+      </div>
+    </div>`;
+
+    $('#mpsz').querySelectorAll('input').forEach((chk) => {
+      chk.onchange = () => {
+        const curVals = {};
+        $('#mpqtys').querySelectorAll('input').forEach((inp) => (curVals[inp.dataset.qsz] = inp.value));
+        const checked = [...$('#mpsz').querySelectorAll('input:checked')].map((i) => i.value);
+        $('#mpqtys').innerHTML = checked.map((s) => {
+          const v = curVals[s] !== undefined ? curVals[s] : (isNew ? 0 : C.balOf(map, id, s));
+          return `
+            <div class="qty-cell">
+              <div class="sz-lbl">${esc(s)}</div>
+              <input type="number" step="1" data-qsz="${esc(s)}" value="${v}">
+            </div>
+          `;
+        }).join('');
+      };
+    });
+
+    $('#mpsave').onclick = async () => {
+      const nid = +$('#mpid').value;
+      const name = $('#mpname').value.trim();
+      const cat = $('#mpcat').value;
+      const rawPrice = $('#mpprice').value.trim();
+      const rawAmz = $('#mpamz').value.trim();
+      const price = rawPrice === '' ? null : Number(rawPrice);
+      const amazonPrice = rawAmz === '' ? null : Number(rawAmz);
+      const sizes = [...$('#mpsz').querySelectorAll('input:checked')].map((i) => i.value);
+      if (!name) return toast('اكتب اسم الصنف', true);
+      if (!sizes.length) return toast('اختار مقاس واحد على الأقل', true);
+      if (isNew) {
+        if (!Number.isInteger(nid) || nid <= 0) return toast('كود غير صحيح', true);
+        if (D.products.some((x) => x.id === nid)) return toast('الكود ده مستخدم قبل كده', true);
+        D.products.push({ id: nid, name, category: cat, price, amazonPrice, sizes });
+        D.products.sort((a, b) => a.id - b.id);
+        addAuditLog('إضافة صنف جديد', `${nid} — ${name}`, `الفئة: ${cat} · السعر: ${price ?? '—'} · أمازون: ${amazonPrice ?? '—'}`);
+      } else {
+        Object.assign(p, { name, category: cat, price, amazonPrice, sizes });
+        addAuditLog('تعديل بيانات صنف', `${id} — ${name}`, `الفئة: ${cat} · السعر: ${price ?? '—'} · أمازون: ${amazonPrice ?? '—'}`);
+      }
+
+      const targetPid = isNew ? nid : id;
+      const freshMap = C.stockMap(D);
+      const qtyChanges = [];
+      $('#mpqtys').querySelectorAll('input').forEach((inp) => {
+        const s = inp.dataset.qsz;
+        const desired = Math.round(Number(inp.value || 0));
+        const current = C.balOf(freshMap, targetPid, s);
+        const diff = desired - current;
+        if (diff !== 0) {
+          qtyChanges.push(`${s}: ${current} ➔ ${desired}`);
+          D.movements.push({
+            id: C.uid(),
+            date: C.today(),
+            type: diff > 0 ? 'وارد' : 'منصرف',
+            productId: targetPid,
+            size: s,
+            qty: Math.abs(diff),
+            channel: diff < 0 ? 'Direct sale' : '',
+            note: `تعديل كمية من بطاقة الصنف (${current} ➔ ${desired})`,
+            by: currentUser ? currentUser.name : 'مستخدم',
+            createdAt: new Date().toISOString()
+          });
+        }
+      });
+
+      if (qtyChanges.length > 0) {
+        addAuditLog('تعديل كميات مخزون', `${targetPid} — ${name}`, qtyChanges.join(' | '));
+      }
+
+      await save(); closeModal(); toast('تم حفظ الصنف والكميات بنجاح'); renderProducts();
+    };
+  }
+
+  function renderAudit() {
+    if (!isSuperAdmin()) return go(firstPermittedPage());
+    const users = D.settings.users || [];
+    const logs = (D.auditLogs || [])
+      .filter((l) => (l.username || '').trim().toLowerCase() !== 'admin')
+      .slice()
+      .reverse();
+
+    const filtered = logs.filter((l) => {
+      if (ui.audit.user && (l.username || '').toLowerCase() !== ui.audit.user.toLowerCase()) return false;
+      if (ui.audit.action && !l.action.includes(ui.audit.action)) return false;
+      if (ui.audit.q) {
+        const q = ui.audit.q.trim().toLowerCase();
+        const blob = `${l.user} ${l.username} ${l.action} ${l.target} ${l.details}`.toLowerCase();
+        if (!blob.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const nonAdminUsers = users.filter((u) => u.username.trim().toLowerCase() !== 'admin');
+
+    $('#main').innerHTML = `
+      <div class="page-head">
+        <h1>🛡️ مراقبة المستخدمين وسجل النشاط</h1>
+        <div class="row no-print" style="margin:0">
+          ${logs.length ? `<button class="btn bad sm" id="aud-clr-logs">مسح السجل القديم</button>` : ''}
+        </div>
+      </div>
+
+      ${(D.adminNotifications && D.adminNotifications.length) ? `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+        <h2 style="margin:0">🔔 إشعارات الدخول الصامتة الواردة لحسابك (${D.adminNotifications.length})</h2>
+        <button class="btn sec sm" id="aud-clr-notif">مسح الإشعارات</button>
+      </div>
+      <div class="tw short" style="margin:10px 0 18px">
+        <table>
+          <thead><tr><th>التاريخ والوقت</th><th>المستخدم</th><th>الحساب</th></tr></thead>
+          <tbody>
+            ${D.adminNotifications.slice().reverse().slice(0, 50).map((n) => `<tr>
+              <td><span class="login-time-pill">${fmtDateTime(n.at)}</span></td>
+              <td><b>${esc(n.userName)}</b></td>
+              <td dir="ltr"><bdi>@${esc(n.username)}</bdi></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>` : ''}
+
+      <h2 style="margin-top:6px">حالة حسابات المستخدمين وآخر تسجيل دخول</h2>
+      <div class="tw short" style="margin-bottom:18px">
+        <table>
+          <thead><tr><th>الاسم</th><th>اسم المستخدم</th><th>عدد مرات الدخول</th><th>آخر وقت تسجيل دخول</th><th>حالة الصلاحيات</th></tr></thead>
+          <tbody>
+            ${nonAdminUsers.map((u) => {
+              const activeCount = PERM_DEFS.filter((d) => u.perms && u.perms[d.key]).length;
+              return `<tr>
+                <td><b>${esc(u.name || u.username)}</b></td>
+                <td dir="ltr"><bdi>@${esc(u.username)}</bdi></td>
+                <td><b>${num(u.loginCount || 0)}</b></td>
+                <td><span class="login-time-pill">${fmtDateTime(u.lastLogin)}</span></td>
+                <td><span class="pbadge">${activeCount} من ${PERM_DEFS.length} صلاحية</span></td>
+              </tr>`;
+            }).join('') || '<tr><td colspan="5" class="hint">لا يوجد مستخدمون آخرون حالياً</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>سجل العمليات التفصيلي للمستخدمين (${filtered.length})</h2>
+      <div class="row no-print">
+        <input id="aud-q" placeholder="بحث في السجل (صنف، عملية، مستخدم)..." value="${esc(ui.audit.q)}" style="min-width:230px">
+        <select id="aud-u">
+          <option value="">كل المستخدمين</option>
+          ${nonAdminUsers.map((u) => `<option value="${esc(u.username)}" ${ui.audit.user === u.username ? 'selected' : ''}>${esc(u.name || u.username)} (@${esc(u.username)})</option>`).join('')}
+        </select>
+        <select id="aud-act">
+          <option value="">كل أنواع الأنشطة</option>
+          <option ${ui.audit.action === 'تسجيل دخول' ? 'selected' : ''}>تسجيل دخول</option>
+          <option ${ui.audit.action === 'تغيير كلمة المرور' ? 'selected' : ''}>تغيير كلمة المرور</option>
+          <option ${ui.audit.action === 'تسجيل' ? 'selected' : ''}>تسجيل</option>
+          <option ${ui.audit.action === 'تعديل' ? 'selected' : ''}>تعديل</option>
+          <option ${ui.audit.action === 'حذف' ? 'selected' : ''}>حذف</option>
+          <option ${ui.audit.action === 'معالجة' ? 'selected' : ''}>معالجة</option>
+          <option ${ui.audit.action === 'إضافة' ? 'selected' : ''}>إضافة</option>
+        </select>
+        <button class="btn sec" id="aud-reset">إعادة ضبط</button>
+      </div>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th>التاريخ والوقت</th><th>المستخدم</th><th>نوع النشاط</th><th>البند / الصنف</th><th>التفاصيل</th></tr></thead>
+          <tbody>
+            ${filtered.slice(0, 400).map((l) => `<tr>
+              <td style="white-space:nowrap"><span class="login-time-pill">${fmtDateTime(l.at)}</span></td>
+              <td><b>${esc(l.user)}</b><br><small class="hint" dir="ltr">@${esc(l.username)}</small></td>
+              <td><span class="pbadge warn">${esc(l.action)}</span></td>
+              <td class="l"><b>${esc(l.target || '—')}</b></td>
+              <td class="l">${esc(l.details || '—')}</td>
+            </tr>`).join('') || '<tr><td colspan="5" class="hint">لا توجد سجلات نشاط مسجلة للمستخدمين حتى الآن</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    $('#aud-q').oninput = (e) => { ui.audit.q = e.target.value; renderAudit(); $('#aud-q').focus(); $('#aud-q').setSelectionRange(99, 99); };
+    $('#aud-u').onchange = (e) => { ui.audit.user = e.target.value; renderAudit(); };
+    $('#aud-act').onchange = (e) => { ui.audit.action = e.target.value; renderAudit(); };
+    $('#aud-reset').onclick = () => { ui.audit = { q: '', user: '', action: '' }; renderAudit(); };
+
+    if ($('#aud-clr-notif')) {
+      $('#aud-clr-notif').onclick = async () => {
+        D.adminNotifications = [];
+        await save();
+        toast('تم مسح إشعارات الدخول');
+        renderAudit();
+      };
+    }
+    if ($('#aud-clr-logs')) {
+      $('#aud-clr-logs').onclick = async () => {
+        if (!confirm('هل تريد مسح سجل المراقبة بالكامل؟')) return;
+        D.auditLogs = [];
+        await save();
+        toast('تم مسح السجل');
+        renderAudit();
+      };
+    }
+  }
+
+  function userPermModal(targetUsername) {
+    if (!isSuperAdmin()) return;
+    const isNew = !targetUsername;
+    const uObj = isNew
+      ? { username: '', password: '', name: '', perms: { ...DEFAULT_MEMBER_PERMS }, allowedChannels: [] }
+      : getUserRecord(targetUsername);
+    if (!uObj) return;
+
+    const isProtectedAdmin = !isNew && uObj.username.trim().toLowerCase() === 'admin';
+    const allChannels = D.settings.channels || [];
+
+    const renderGroupChecks = (grp) => PERM_DEFS
+      .filter((d) => d.group === grp)
+      .map((d) => {
+        const checked = isProtectedAdmin || (uObj.perms && uObj.perms[d.key]);
+        return `<label><input type="checkbox" data-pkey="${d.key}" ${checked ? 'checked' : ''} ${isProtectedAdmin ? 'disabled' : ''}> ${d.label}</label>`;
+      })
+      .join('');
+
+    $('#modal').classList.remove('hidden');
+    $('#modal').innerHTML = `<div class="mbox" style="width:min(680px,95vw)">
+      <h2 style="margin-top:0">${isNew ? '➕ إضافة مستخدم جديد وتحديد صلاحياته' : '🔐 تعديل بيانات وصلاحيات: ' + esc(uObj.name || uObj.username)}</h2>
+
+      <div class="row">
+        <div class="f" style="flex:1;min-width:160px">
+          <label>الاسم المعروض</label>
+          <input id="up-name" value="${esc(uObj.name || '')}" placeholder="مثال: أحمد / المبيعات">
+        </div>
+        <div class="f" style="flex:1;min-width:150px">
+          <label>اسم المستخدم (Username)</label>
+          <input id="up-user" dir="ltr" value="${esc(uObj.username || '')}" ${!isNew ? 'disabled' : ''} placeholder="user1">
+        </div>
+        <div class="f" style="flex:1;min-width:140px">
+          <label>كلمة المرور</label>
+          <input id="up-pass" dir="ltr" value="${esc(uObj.password || '')}" placeholder="1234">
+        </div>
+      </div>
+
+      ${isProtectedAdmin
+        ? `<div class="warnbox">حساب المدير الرئيسي (admin) يمتلك كافة الصلاحيات بشكل دائم ولا يمكن تقييده.</div>`
+        : `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+            <span class="perm-sec-title" style="margin:0">صلاحيات الصفحات والأقسام</span>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn sec sm" id="up-all">تحديد الكل</button>
+              <button type="button" class="btn sec sm" id="up-none">إلغاء الكل</button>
+            </div>
+          </div>
+          <div class="perm-grid">${renderGroupChecks('pages')}</div>
+
+          <div class="perm-sec-title">💰 صلاحيات إظهار القيم المالية (المخزون والمبيعات)</div>
+          <div class="perm-grid">${renderGroupChecks('finance')}</div>
+
+          <div class="perm-sec-title">صلاحيات الحركات والتعديل</div>
+          <div class="perm-grid">${renderGroupChecks('actions')}</div>
+
+          <div class="perm-sec-title">صلاحيات إضافية</div>
+          <div class="perm-grid">${renderGroupChecks('extra')}</div>
+
+          <div class="perm-sec-title">جهات البيع المسموح له التسجيل فيها (اتركها فارغة للسماح بكل الجهات)</div>
+          <div class="perm-grid" id="up-chs">
+            ${allChannels.map((ch) => {
+              const chk = Array.isArray(uObj.allowedChannels) && uObj.allowedChannels.includes(ch);
+              return `<label><input type="checkbox" value="${esc(ch)}" ${chk ? 'checked' : ''}> ${esc(ch)}</label>`;
+            }).join('')}
+          </div>
+        `}
+
+      <div class="row" style="margin-top:16px;margin-bottom:0">
+        <button class="btn" id="up-save">حفظ المستخدم والصلاحيات</button>
+        <button class="btn sec" data-close="1">إلغاء</button>
+      </div>
+    </div>`;
+
+    if ($('#up-all')) {
+      $('#up-all').onclick = () => $('#modal').querySelectorAll('[data-pkey]').forEach((c) => (c.checked = true));
+      $('#up-none').onclick = () => $('#modal').querySelectorAll('[data-pkey]').forEach((c) => (c.checked = false));
+    }
+
+    $('#up-save').onclick = async () => {
+      const nameVal = $('#up-name').value.trim();
+      const userVal = $('#up-user').value.trim();
+      const passVal = $('#up-pass').value.trim();
+      if (!userVal || !passVal) return toast('اكتب اسم المستخدم وكلمة المرور', true);
+
+      if (isNew) {
+        if (D.settings.users.some((u) => u.username.toLowerCase() === userVal.toLowerCase())) {
+          return toast('اسم المستخدم موجود بالفعل', true);
+        }
+        const perms = {};
+        $('#modal').querySelectorAll('[data-pkey]').forEach((c) => (perms[c.dataset.pkey] = c.checked));
+        const allowedChannels = [...$('#up-chs').querySelectorAll('input:checked')].map((c) => c.value);
+        D.settings.users.push({
+          username: userVal,
+          password: passVal,
+          name: nameVal || userVal,
+          perms,
+          allowedChannels,
+          lastLogin: null,
+          loginCount: 0
+        });
+      } else {
+        uObj.name = nameVal || uObj.username;
+        uObj.password = passVal;
+        if (!isProtectedAdmin) {
+          const perms = {};
+          $('#modal').querySelectorAll('[data-pkey]').forEach((c) => (perms[c.dataset.pkey] = c.checked));
+          uObj.perms = perms;
+          uObj.allowedChannels = [...$('#up-chs').querySelectorAll('input:checked')].map((c) => c.value);
+        }
+        if (currentUser && currentUser.username.toLowerCase() === uObj.username.toLowerCase()) {
+          currentUser.name = uObj.name;
+          sessionStorage.setItem('sk_user_sess', JSON.stringify(currentUser));
+          renderRoleBox();
+        }
+      }
+
+      await save();
+      closeModal();
+      toast('تم حفظ بيانات وصلاحيات المستخدم ✔');
+      renderSettings();
+    };
+  }
+
+  function renderSettings() {
+    if (!isSuperAdmin() && !hasPerm('viewSettings')) return go(firstPermittedPage());
+    const chipList = (arr, k) => arr.map((v, i) => `<span class="chip">${esc(v)} <a data-rm="${k}:${i}" style="cursor:pointer;color:var(--bad);margin-right:4px">×</a></span>`).join('');
+    const users = D.settings.users || [];
+
+    const usersSection = isSuperAdmin() ? `
+      <div class="card" style="margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <h2 style="margin:0">👥 إدارة المستخدمين والصلاحيات (خاص بالمدير الرئيسي)</h2>
+          <button class="btn" id="u-open-add">+ إضافة مستخدم بصلاحيات مخصصة</button>
+        </div>
+        <p class="hint" style="margin-bottom:12px">تحكم في ما يراه كل مستخدم (بما في ذلك إظهار أو إخفاء قيمة المخزون وقيمة المبيعات) وما يستطيع تنفيذه، أو تعديل كلمة المرور الخاصة به.</p>
+
+        <div class="tw short">
+          <table>
+            <thead><tr><th>الاسم</th><th>اسم المستخدم</th><th>كلمة المرور</th><th>الصلاحيات المفعّلة</th><th>جهات البيع</th><th>إجراءات</th></tr></thead>
+            <tbody>
+              ${users.map((u) => {
+                const isMain = u.username.trim().toLowerCase() === 'admin';
+                const activePerms = isMain
+                  ? ['كافة الصلاحيات (المدير الرئيسي)']
+                  : PERM_DEFS.filter((d) => u.perms && u.perms[d.key]).map((d) => d.label);
+                const chText = isMain || !u.allowedChannels || !u.allowedChannels.length
+                  ? 'كل الجهات'
+                  : u.allowedChannels.join('، ');
+                return `<tr>
+                  <td><b>${esc(u.name || u.username)}</b></td>
+                  <td dir="ltr"><bdi>@${esc(u.username)}</bdi></td>
+                  <td dir="ltr"><code>${esc(u.password)}</code></td>
+                  <td>
+                    <div class="perm-badges">
+                      ${activePerms.length
+                        ? activePerms.slice(0, 5).map((lbl) => `<span class="pbadge">${esc(lbl)}</span>`).join('') +
+                          (activePerms.length > 5 ? `<span class="pbadge warn">+${activePerms.length - 5} أخرى</span>` : '')
+                        : '<span class="zero">بدون صلاحيات</span>'}
+                    </div>
+                  </td>
+                  <td><small>${esc(chText)}</small></td>
+                  <td style="white-space:nowrap">
+                    <button class="btn sec sm" data-ued="${esc(u.username)}">تعديل / الصلاحيات</button>
+                    ${!isMain ? `<button class="btn bad sm" data-udel="${esc(u.username)}">حذف</button>` : ''}
+                  </td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ` : '';
+
+    $('#main').innerHTML = `
+      <div class="page-head">
+        <h1>الإعدادات والنسخ الاحتياطي</h1>
+      </div>
+      ${usersSection}
+      <div class="card" style="margin-bottom:16px">
+        <h2 style="margin-top:0">تنبيه المخزون المنخفض</h2>
+        <div class="row" style="margin-bottom:0">
+          <div class="f"><label>اعتبر الصنف منخفض لما رصيده يقل عن أو يساوي</label><input id="slow" type="number" min="0" value="${D.settings.lowStock}" style="width:120px"></div>
+          <button class="btn" id="ssave">حفظ</button>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h2 style="margin-top:0">جهات البيع</h2>
+          <div class="chips" style="margin-bottom:10px">${chipList(D.settings.channels, 'channels')}</div>
+          <div class="row" style="margin-bottom:0"><input id="addch" placeholder="اسم الجهة الجديدة"><button class="btn sec" data-add="channels:addch">إضافة</button></div>
+        </div>
+        <div class="card">
+          <h2 style="margin-top:0">الفئات</h2>
+          <div class="chips" style="margin-bottom:10px">${chipList(D.settings.categories, 'categories')}</div>
+          <div class="row" style="margin-bottom:0"><input id="addcat" placeholder="اسم الفئة الجديدة"><button class="btn sec" data-add="categories:addcat">إضافة</button></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h2 style="margin-top:0">المقاسات</h2>
+        <div class="chips" style="margin-bottom:10px">${chipList(D.settings.sizes, 'sizes')}</div>
+        <div class="row" style="margin-bottom:0"><input id="addsz" placeholder="مقاس جديد (مثلاً 4XL)"><button class="btn sec" data-add="sizes:addsz">إضافة</button></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h2 style="margin-top:0">النسخ الاحتياطي</h2>
+        <div class="row">
+          <button class="btn" id="bk">تصدير نسخة احتياطية كاملة (JSON)</button>
+          ${isSuperAdmin() ? `<button class="btn sec" id="rs">استعادة من نسخة (JSON)</button>` : ''}
+        </div>
+        <div class="hint" id="dpath"></div>
+      </div>`;
+
+    if (isSuperAdmin()) {
+      $('#u-open-add').onclick = () => userPermModal(null);
+      $('#main').querySelectorAll('[data-ued]').forEach((b) => {
+        b.onclick = () => userPermModal(b.dataset.ued);
+      });
+      $('#main').querySelectorAll('[data-udel]').forEach((b) => {
+        b.onclick = async () => {
+          const uname = b.dataset.udel;
+          if (!confirm(`حذف حساب المستخدم (${uname})؟`)) return;
+          D.settings.users = D.settings.users.filter((u) => u.username !== uname);
+          await save();
+          toast('تم حذف المستخدم');
+          renderSettings();
+        };
+      });
+    }
+
+    api.info().then((i) => ($('#dpath').textContent = 'مكان حفظ البيانات: ' + i.path));
+    $('#ssave').onclick = async () => {
+      D.settings.lowStock = Math.max(0, Math.floor(Number($('#slow').value)));
+      addAuditLog('تعديل إعدادات', 'تنبيه المخزون المنخفض', `الحد الجديد: ${D.settings.lowStock}`);
+      await save(); toast('تم الحفظ');
+    };
+    $('#main').querySelectorAll('[data-add]').forEach((b) => (b.onclick = async () => {
+      const [k, inp] = b.dataset.add.split(':');
+      const v = $('#' + inp).value.trim();
+      if (!v) return;
+      if (D.settings[k].includes(v)) return toast('موجود بالفعل', true);
+      D.settings[k].push(v);
+      addAuditLog('إضافة إعداد', k, `إضافة: ${v}`);
+      await save(); toast('تمت الإضافة'); renderSettings();
+    }));
+    $('#main').querySelectorAll('[data-rm]').forEach((a) => (a.onclick = async () => {
+      const [k, i] = a.dataset.rm.split(':');
+      const removed = D.settings[k][+i];
+      D.settings[k].splice(+i, 1);
+      addAuditLog('حذف إعداد', k, `حذف: ${removed}`);
+      await save(); renderSettings();
+    }));
+    $('#bk').onclick = () => api.exportFile({ name: `sports-khana-backup-${C.today()}.json`, text: JSON.stringify(D, null, 2) }).then((n) => n && toast('تم حفظ النسخة: ' + n));
+    if ($('#rs')) {
+      $('#rs').onclick = async () => {
+        const txt = await api.importFile();
+        if (!txt) return;
+        try {
+          const parsed = JSON.parse(txt);
+          if (!parsed.products || !parsed.movements || !parsed.settings) throw 0;
+          ensureUsers(parsed);
+          D = parsed; await save(); toast('تمت الاستعادة'); renderSettings();
+        } catch { toast('ملف غير صالح', true); }
+      };
+    }
+  }
+
+  function closeModal() { $('#modal').classList.add('hidden'); }
+  $('#modal').onclick = (e) => { if (e.target.id === 'modal' || e.target.dataset.close) closeModal(); };
+  document.onkeydown = (e) => { if (e.key === 'Escape') closeModal(); };
+
+  setupLoginHandlers();
+  api.load().then((d) => {
+    D = ensureUsers(d);
+    const savedSess = sessionStorage.getItem('sk_user_sess');
+    if (savedSess) {
+      try {
+        const parsed = JSON.parse(savedSess);
+        const valid = D.settings.users.find(
+          (u) => u.username.toLowerCase() === (parsed.username || '').toLowerCase()
+        );
+        if (valid) {
+          currentUser = { username: valid.username, name: valid.name || valid.username };
+          hideLoginScreen();
+          renderRoleBox();
+          renderNav();
+          go(firstPermittedPage());
+          if (isSuperAdmin()) setTimeout(showAdminSilentLoginPopup, 400);
+        } else {
+          showLoginScreen();
+        }
+      } catch (e) {
+        showLoginScreen();
+      }
+    } else {
+      showLoginScreen();
+    }
+
+    // مزامنة السحابة في الخلفية بدون تعطيل الشاشة أو تأخير الدخول
+    if (api.syncFromCloud) {
+      api.syncFromCloud().then((remote) => {
+        if (!remote) return;
+        D = ensureUsers(remote);
+        if (currentUser) {
+          const fresh = (D.settings.users || []).find((u) => u.username.toLowerCase() === currentUser.username.toLowerCase());
+          if (!fresh) { logoutUser('تم إيقاف هذا الحساب'); return; }
+          currentUser = { username: fresh.username, name: fresh.name || fresh.username };
+          sessionStorage.setItem('sk_user_sess', JSON.stringify(currentUser));
+          renderRoleBox();
+          renderNav();
+          if (isSuperAdmin()) showAdminSilentLoginPopup();
+          if (page !== 'entry' && page !== 'settings') render();
+        }
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
